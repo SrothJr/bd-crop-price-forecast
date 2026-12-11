@@ -1,0 +1,22 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Data: raw files are re-downloadable with scripts/download_wfp.py
+data/raw/
+data/processed/*.parquet
+
+# Dashboard build
+dashboard/node_modules/
+dashboard/dist/
+
+# Env / secrets
+.env
+.env.*
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
