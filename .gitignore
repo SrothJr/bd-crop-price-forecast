@@ -20,3 +20,6 @@ dashboard/dist/
 .DS_Store
 .idea/
 .vscode/
+
+# Experiment outputs (summaries are committed)
+experiments/**/*.parquet
