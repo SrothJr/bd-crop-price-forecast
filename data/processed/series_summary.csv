@@ -1,0 +1,74 @@
+commodity,unit,first_month,origin,months_observed,recent_markets,scope
+"Rice (coarse, BR-8/ 11/, Guti Sharna)",KG,2008-01-15,2025-07-15,163,0.0,discontinued
+Rice (medium grain),KG,2008-01-15,2021-05-15,161,0.0,discontinued
+Wheat,KG,2008-01-15,2017-11-15,116,0.0,discontinued
+"Rice (coarse, Guti Sharna)",KG,2013-12-15,2017-07-15,44,0.0,discontinued
+"Fish (tilapia, fresh)",KG,2024-10-15,2024-10-15,1,0.0,discontinued
+Ginger (local),KG,2024-11-15,2024-11-15,1,0.0,discontinued
+Rice (coarse),KG,2004-01-15,2026-07-15,257,52.0,national
+Wheat flour,KG,2005-10-15,2026-08-15,247,80.0,national
+Lentils (masur),KG,2005-10-15,2026-07-15,246,81.0,national
+Oil (palm),L,2005-10-15,2026-07-15,246,82.0,national
+"Garlic (imported, China)",KG,2024-02-15,2026-07-15,22,64.0,national
+"Meat (chicken, broiler)",KG,2024-02-15,2026-07-15,22,36.0,national
+"Oil (soybean, fortified)",L,2024-02-15,2026-07-15,22,100.0,national
+Papaya (green),KG,2024-02-15,2026-07-15,22,93.0,national
+Sugar,KG,2024-02-15,2026-07-15,22,89.0,national
+Chili (green),KG,2024-02-15,2026-07-15,21,93.0,national
+Eggs (brown),1 piece,2024-09-15,2026-07-15,21,89.0,national
+Spinach (red),KG,2024-09-15,2026-07-15,21,46.0,national
+Spinach (malabar),KG,2024-02-15,2026-07-15,20,51.0,national
+Bananas (ripe),1 piece,2024-02-15,2026-07-15,18,19.0,national
+"Fish (live, pangasius)",KG,2024-02-15,2026-07-15,18,34.0,national
+Gourd (bottle),KG,2024-02-15,2026-07-15,18,23.0,national
+"Potatoes (Holland, white)",KG,2024-02-15,2026-05-15,15,19.0,national
+Snake gourd,KG,2024-09-15,2026-07-15,15,77.0,national
+"Onions (imported, China)",KG,2024-09-15,2026-07-15,10,34.0,national
+"Milk (cow, pasteurized)",L,2026-07-15,2026-07-15,1,1.0,national
+Apples (royal gala),KG,2024-02-15,2026-05-15,19,4.0,response_area
+Bananas (green),1 piece,2024-02-15,2026-05-15,19,4.0,response_area
+Bathing soap,1 piece,2024-02-15,2026-05-15,19,4.0,response_area
+"Beans (mung, large grain)",KG,2024-02-15,2026-05-15,19,4.0,response_area
+Carrots,KG,2024-02-15,2026-05-15,19,4.0,response_area
+Chickpeas,KG,2024-02-15,2026-05-15,19,4.0,response_area
+"Chili (whole, dry, Indian Teja)",KG,2024-02-15,2026-05-15,19,4.0,response_area
+"Cucumber (short, khira)",KG,2024-02-15,2026-05-15,19,4.0,response_area
+Dishwashing liquid,1 piece,2024-02-15,2026-05-15,19,4.0,response_area
+Eggplants,KG,2024-02-15,2026-05-15,19,4.0,response_area
+Eggs (white),1 piece,2024-02-15,2026-05-15,19,4.0,response_area
+"Fish (dry, belt 10-12)",KG,2024-02-15,2026-05-15,19,4.0,response_area
+"Fish (live, tilapia)",KG,2024-02-15,2026-05-15,19,4.0,response_area
+Fuel (diesel),L,2024-02-15,2026-05-15,19,4.0,response_area
+Fuel (gas),12 KG,2024-02-15,2026-05-15,19,4.0,response_area
+Fuel (petrol),L,2024-02-15,2026-05-15,19,4.0,response_area
+Gourd (bitter),KG,2024-02-15,2026-05-15,19,4.0,response_area
+Handwash soap,1 piece,2024-02-15,2026-05-15,19,4.0,response_area
+Hyacinth (sim),KG,2024-02-15,2026-05-15,19,4.0,response_area
+Laundry detergent,1 piece,2024-02-15,2026-05-15,19,4.0,response_area
+Lemon (medium size),1 piece,2024-02-15,2026-05-15,19,4.0,response_area
+Meat (beef),KG,2024-02-15,2026-05-15,19,4.0,response_area
+Milk,L,2024-02-15,2026-05-15,19,4.0,response_area
+Milk (powder),500 G,2024-02-15,2026-05-15,19,4.0,response_area
+Oil (mustard),L,2024-02-15,2026-05-15,19,4.0,response_area
+"Onions (imported, India)",KG,2024-02-15,2026-05-15,19,4.0,response_area
+Oranges (malta),KG,2024-02-15,2026-05-15,19,4.0,response_area
+Pumpkin,KG,2024-02-15,2026-05-15,19,4.0,response_area
+Rice (BRRI-28),KG,2024-02-15,2026-05-15,19,3.0,response_area
+Rice (BRRI-29),KG,2024-02-15,2026-05-15,19,3.0,response_area
+Rice (Gazi),KG,2024-02-15,2026-05-15,19,3.0,response_area
+"Salt (iodized, Molla)",KG,2024-02-15,2026-05-15,19,4.0,response_area
+Sanitary pads,10 pcs,2024-02-15,2026-05-15,19,4.0,response_area
+Toilet paper,1 Roll,2024-02-15,2026-05-15,19,4.0,response_area
+Tomatoes (red),KG,2024-02-15,2026-05-15,19,4.0,response_area
+Toothpaste,1 piece,2024-02-15,2026-05-15,19,4.0,response_area
+"Turmeric (powder, Fresh)",KG,2024-02-15,2026-05-15,19,4.0,response_area
+Firewood,KG,2024-02-15,2026-05-15,17,4.0,response_area
+Fuel (kerosene),L,2024-02-15,2026-05-15,17,4.0,response_area
+Ginger (imported),KG,2024-02-15,2026-05-15,17,4.0,response_area
+"Meat (chicken, sonali)",KG,2024-02-15,2026-05-15,17,4.0,response_area
+Rice (BRRI-49),KG,2024-02-15,2026-05-15,17,3.0,response_area
+Cabbage,KG,2024-02-15,2026-05-15,16,4.0,response_area
+Cauliflower,KG,2024-02-15,2026-03-15,11,4.0,response_area
+Rice (Nurjahan),KG,2024-02-15,2026-05-15,11,3.0,response_area
+Rice (Pyzam),KG,2024-02-15,2025-12-15,11,2.0,response_area
+Rice (Kajla),KG,2024-02-15,2026-05-15,8,3.0,response_area
