@@ -1,6 +1,7 @@
 """Run the frozen backtest for a set of forecasters and save predictions + summary tables.
 
-    uv run python scripts/run_backtest.py            # baselines
+    uv run python scripts/run_backtest.py                    # baselines only
+    uv run python scripts/run_backtest.py --run gbm --gbm    # baselines + global GBM
 
 Writes experiments/<run>/predictions.parquet (git-ignored) and summary.md (committed).
 """
@@ -12,11 +13,13 @@ import pandas as pd
 from bdprice.backtest import backtest, default_origins, paired_bootstrap, summarize, to_wide
 from bdprice.baselines import BASELINES
 from bdprice.data import PROCESSED_DIR, ROOT
+from bdprice.models import GlobalGBM
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", default="baselines")
+    ap.add_argument("--gbm", action="store_true", help="add the global gradient-boosting model")
     args = ap.parse_args()
 
     panel = pd.read_parquet(PROCESSED_DIR / "national_monthly.parquet")
@@ -25,7 +28,11 @@ def main() -> None:
 
     wide = to_wide(panel)
     origins = default_origins(wide)
-    res = backtest(wide, BASELINES, origins=origins)
+    models = dict(BASELINES)
+    if args.gbm:
+        category = panel.assign(series=panel["commodity"] + " [" + panel["unit"] + "]").groupby("series")["category"].first()
+        models["gbm"] = GlobalGBM(category)
+    res = backtest(wide, models, origins=origins)
     category = panel.assign(series=panel["commodity"] + " [" + panel["unit"] + "]")[["series", "category"]]
     res = (res.merge(scope[["series", "scope"]], on="series", how="left")
               .merge(category.drop_duplicates(), on="series", how="left"))
@@ -46,10 +53,10 @@ def main() -> None:
         sections += [f"\n## By {' × '.join(by)}\n", table.to_markdown(), "\n"]
 
     rows = []
-    for m in BASELINES:
+    for m in models:
         if m == "last_value":
             continue
-        for h in (1, 3):
+        for h in (1, 2, 3):
             r = paired_bootstrap(res[res["h"] == h], m, "last_value")
             rows.append({"model": m, "h": h, **{k: round(v, 2) if isinstance(v, float) else v for k, v in r.items()}})
     sections += ["\n## Paired difference vs last value (% points, 95% CI over origins; < 0 = better)\n",

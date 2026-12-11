@@ -18,6 +18,9 @@ that updates automatically.
 ```bash
 uv sync                               # create .venv and install dependencies
 uv run python scripts/download_wfp.py # fetch the raw data into data/raw/
+uv run python scripts/build_dataset.py # clean it into data/processed/
+uv run pytest -q                      # run the tests
+uv run python scripts/run_backtest.py --run gbm --gbm  # backtest baselines + model
 uv run jupyter lab                    # explore notebooks/
 ```
 
@@ -27,6 +30,8 @@ uv run jupyter lab                    # explore notebooks/
 scripts/      data download and pipeline entry points
 src/bdprice/  reusable cleaning, feature and model code
 notebooks/    exploration and model experiments
+tests/        pytest suite (cleaning rules, no-look-ahead checks, model sanity)
+experiments/  backtest summaries (predictions are git-ignored)
 data/         raw (git-ignored) and processed data
 dashboard/    static web dashboard (deployed to GitHub Pages)
 ```
