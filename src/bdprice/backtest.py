@@ -21,6 +21,11 @@ N_ORIGINS = 12
 MAX_ANCHOR_AGE = 2  # months
 LONG_HISTORY = 60  # months observed as of the origin → "long" history group
 
+# Frozen evaluation windows (first origin, last origin). Fixed dates, not "the last 12 months":
+# a sliding window would silently move the test set every time new data is downloaded.
+# Make every design decision on "val"; use "test" only to confirm a final choice.
+SPLITS = {"val": ("2025-01", "2025-06"), "test": ("2025-07", "2026-06")}
+
 # A forecaster gets (history up to the origin, anchor prices, horizons) and returns
 # a DataFrame indexed by series with one column per horizon: predicted log(price[O+h] / anchor).
 Forecaster = Callable[[pd.DataFrame, pd.Series, tuple[int, ...]], pd.DataFrame]
@@ -62,13 +67,37 @@ def default_origins(wide: pd.DataFrame, n: int = N_ORIGINS) -> list[pd.Timestamp
     return list(wide.loc[:last_good].index[-n - 1 : -1])
 
 
+def split_origins(wide: pd.DataFrame, split: str) -> list[pd.Timestamp]:
+    """The frozen origin months of a split."""
+    first, last = SPLITS[split]
+    origins = list(wide.loc[first:last].index)
+    expected = len(pd.period_range(first, last, freq="M"))
+    if len(origins) != expected:
+        raise ValueError(f"{split}: data covers {len(origins)} of {expected} origin months")
+    return origins
+
+
+def last_target(wide: pd.DataFrame, split: str) -> pd.Timestamp | None:
+    """Latest month a split may be scored on (None = no limit).
+
+    Validation origins near the boundary look up to 3 months ahead, into the test period. Scoring
+    them there would let test outcomes influence design decisions, so those rows are purged:
+    validation targets stop at the first test origin, and test targets start one month after it.
+    """
+    return split_origins(wide, "test")[0] if split == "val" else None
+
+
 def backtest(
     wide: pd.DataFrame,
     forecasters: dict[str, Forecaster],
     origins: list[pd.Timestamp] | None = None,
     horizons: tuple[int, ...] = HORIZONS,
+    max_target: pd.Timestamp | None = None,
 ) -> pd.DataFrame:
-    """Run every forecaster at every origin. Returns one row per (model, series, origin, h)."""
+    """Run every forecaster at every origin. Returns one row per (model, series, origin, h).
+
+    Rows whose target month is after `max_target` are not scored (see `last_target`).
+    """
     origins = origins or default_origins(wide)
     rows = []
     for origin in origins:
@@ -81,6 +110,8 @@ def backtest(
         for name, f in forecasters.items():
             pred = f(hist, anchor, horizons)
             for h in horizons:
+                if max_target is not None and shift_months(origin, h) > max_target:
+                    continue
                 rows.append(pd.DataFrame({
                     "model": name, "series": anchor.index, "origin": origin, "h": h,
                     "anchor": anchor.values, "months_observed": n_obs.values,

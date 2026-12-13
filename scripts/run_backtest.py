@@ -1,16 +1,19 @@
 """Run the frozen backtest for a set of forecasters and save predictions + summary tables.
 
-    uv run python scripts/run_backtest.py                    # baselines only
-    uv run python scripts/run_backtest.py --run gbm --gbm    # baselines + global GBM
+    uv run python scripts/run_backtest.py                                # baselines, validation window
+    uv run python scripts/run_backtest.py --run gbm --gbm                # + global GBM, validation window
+    uv run python scripts/run_backtest.py --run gbm --gbm --split test   # final confirmation only
 
-Writes experiments/<run>/predictions.parquet (git-ignored) and summary.md (committed).
+Writes experiments/<run>/predictions_<split>.parquet (git-ignored) and summary_<split>.md (committed).
 """
 
 import argparse
 
 import pandas as pd
 
-from bdprice.backtest import backtest, default_origins, paired_bootstrap, summarize, to_wide
+from bdprice.backtest import (
+    SPLITS, backtest, last_target, paired_bootstrap, split_origins, summarize, to_wide,
+)
 from bdprice.baselines import BASELINES
 from bdprice.data import PROCESSED_DIR, ROOT
 from bdprice.models import GlobalGBM
@@ -20,6 +23,8 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", default="baselines")
     ap.add_argument("--gbm", action="store_true", help="add the global gradient-boosting model")
+    ap.add_argument("--split", choices=list(SPLITS), default="val",
+                    help="val (default) for design decisions, test only to confirm a final choice")
     args = ap.parse_args()
 
     panel = pd.read_parquet(PROCESSED_DIR / "national_monthly.parquet")
@@ -27,12 +32,13 @@ def main() -> None:
     scope["series"] = scope["commodity"] + " [" + scope["unit"] + "]"
 
     wide = to_wide(panel)
-    origins = default_origins(wide)
+    origins = split_origins(wide, args.split)
+    max_target = last_target(wide, args.split)
     models = dict(BASELINES)
     if args.gbm:
         category = panel.assign(series=panel["commodity"] + " [" + panel["unit"] + "]").groupby("series")["category"].first()
         models["gbm"] = GlobalGBM(category)
-    res = backtest(wide, models, origins=origins)
+    res = backtest(wide, models, origins=origins, max_target=max_target)
     category = panel.assign(series=panel["commodity"] + " [" + panel["unit"] + "]")[["series", "category"]]
     res = (res.merge(scope[["series", "scope"]], on="series", how="left")
               .merge(category.drop_duplicates(), on="series", how="left"))
@@ -40,12 +46,14 @@ def main() -> None:
 
     out = ROOT / "experiments" / args.run
     out.mkdir(parents=True, exist_ok=True)
-    res.to_parquet(out / "predictions.parquet", index=False)
+    res.to_parquet(out / f"predictions_{args.split}.parquet", index=False)
 
     sections = [
-        f"# Backtest: {args.run}\n",
+        f"# Backtest: {args.run} ({args.split} window)\n",
         f"Origins: {origins[0]:%Y-%m} → {origins[-1]:%Y-%m} ({len(origins)}), "
         f"horizons 1–3 months, {res['series'].nunique()} series.\n",
+        *([f"Targets after {max_target:%Y-%m} are purged: they belong to the test period.\n"]
+          if max_target is not None else []),
         "`mae_pct` ≈ mean absolute % error of the predicted change; `rel_mae` < 1 beats last value.\n",
     ]
     for by in (["h"], ["history", "h"], ["scope", "h"], ["category"]):
@@ -62,7 +70,7 @@ def main() -> None:
     sections += ["\n## Paired difference vs last value (% points, 95% CI over origins; < 0 = better)\n",
                  pd.DataFrame(rows).to_markdown(index=False), "\n"]
 
-    (out / "summary.md").write_text("\n".join(sections))
+    (out / f"summary_{args.split}.md").write_text("\n".join(sections))
     print("\n".join(sections))
 
 

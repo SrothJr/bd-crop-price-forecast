@@ -1,4 +1,4 @@
-# Backtest: baselines
+# Backtest: baselines (test window)
 
 Origins: 2025-07 → 2026-06 (12), horizons 1–3 months, 66 series.
 

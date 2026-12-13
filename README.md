@@ -20,7 +20,7 @@ uv sync                               # create .venv and install dependencies
 uv run python scripts/download_wfp.py # fetch the raw data into data/raw/
 uv run python scripts/build_dataset.py # clean it into data/processed/
 uv run pytest -q                      # run the tests
-uv run python scripts/run_backtest.py --run gbm --gbm  # backtest baselines + model
+uv run python scripts/run_backtest.py --run gbm --gbm  # backtest baselines + model (validation window)
 uv run jupyter lab                    # explore notebooks/
 ```
 

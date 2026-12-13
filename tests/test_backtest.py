@@ -2,7 +2,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from bdprice.backtest import anchors, backtest, paired_bootstrap, summarize
+from bdprice.backtest import (
+    anchors, backtest, last_target, paired_bootstrap, shift_months, split_origins, summarize,
+)
 from bdprice.baselines import BASELINES, drift, last_value, seasonal_naive
 from bdprice.panel import monthly_index
 
@@ -97,3 +99,27 @@ def test_all_baselines_run_on_ragged_data():
     res = backtest(w, BASELINES, origins=list(w.index[13:16]))
     assert set(res["model"]) == set(BASELINES)
     assert res["pred"].notna().all()
+
+
+def _full_grid(end):
+    idx = monthly_index(pd.Timestamp("2024-01-15"), pd.Timestamp(end))
+    return pd.DataFrame({"a": np.arange(1.0, len(idx) + 1)}, index=idx)
+
+
+def test_split_windows_do_not_move_when_new_data_arrives():
+    for split in ("val", "test"):
+        assert split_origins(_full_grid("2026-09-15"), split) == split_origins(_full_grid("2027-09-15"), split)
+
+
+def test_split_fails_loudly_when_data_is_missing():
+    with pytest.raises(ValueError):
+        split_origins(_full_grid("2026-01-15"), "test")
+
+
+def test_validation_and_test_targets_never_overlap():
+    w = _full_grid("2026-09-15")
+    targets = {}
+    for split in ("val", "test"):
+        res = backtest(w, {"lv": last_value}, origins=split_origins(w, split), max_target=last_target(w, split))
+        targets[split] = {shift_months(o, h) for o, h in zip(res["origin"], res["h"])}
+    assert max(targets["val"]) < min(targets["test"])
