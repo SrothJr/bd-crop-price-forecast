@@ -29,6 +29,8 @@ uv run pytest -q                      # run the tests
 uv run python scripts/run_backtest.py --run gbm --gbm  # backtest baselines + model (validation window)
 uv run python scripts/run_weekly_backtest.py --run weekly_models --models  # weekly backtest (validation window)
 uv run python scripts/run_weekly_ranges.py # 80% price ranges and their coverage (validation window)
+uv run python scripts/build_dashboard_data.py # forecasts → dashboard/data/ (after the two scripts above)
+python3 -m http.server -d dashboard   # open http://localhost:8000
 uv run python scripts/run_ablations.py # one-change-at-a-time model experiments
 uv run jupyter lab                    # explore notebooks/
 ```
@@ -42,7 +44,7 @@ notebooks/    exploration and model experiments
 tests/        pytest suite (cleaning rules, no-look-ahead checks, model sanity)
 experiments/  backtest summaries (predictions are git-ignored)
 data/         raw (git-ignored) and processed data
-dashboard/    static web dashboard (deployed to GitHub Pages)
+dashboard/    static web dashboard, English and Bangla (no build step)
 ```
 
 ## License

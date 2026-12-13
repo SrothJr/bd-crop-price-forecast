@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bangladesh food price outlook</title>
+<meta name="description" content="Latest market price and likely price range for food items in every division of Bangladesh.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M2 12 6 8l3 2 5-6' fill='none' stroke='%23257de0' stroke-width='2'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1 data-t="title"></h1>
+    <p class="muted" id="asof"></p>
+  </div>
+  <button id="lang" type="button"></button>
+</header>
+<main>
+  <p id="stale" class="notice" hidden></p>
+  <p id="error" class="notice" hidden></p>
+  <form class="filters" onsubmit="return false">
+    <label><span data-t="item"></span><select id="item"></select></label>
+    <label><span data-t="place"></span><select id="place"></select></label>
+    <label><span data-t="market"></span><select id="type"></select></label>
+    <label><span data-t="period"></span><select id="period"></select></label>
+  </form>
+  <nav id="popular" class="chips"></nav>
+  <div id="content" hidden>
+    <p id="fallback" class="notice" hidden></p>
+    <section class="card">
+      <p class="muted" id="heroLabel"></p>
+      <p class="hero"><span id="hero"></span> <small id="heroUnit"></small></p>
+      <p class="muted" id="heroNote"></p>
+    </section>
+    <section class="card">
+      <h2 data-t="outlook"></h2>
+      <p class="muted" data-t="outlookNote"></p>
+      <div id="tiles" class="tiles"></div>
+    </section>
+    <section class="card">
+      <h2 data-t="chart"></h2>
+      <p class="muted" data-t="chartNote"></p>
+      <div id="chart" class="chart"></div>
+      <details><summary data-t="table"></summary><div id="table" class="scroll"></div></details>
+    </section>
+    <section class="card">
+      <h2 data-t="compare"></h2>
+      <p class="muted" data-t="compareNote"></p>
+      <div id="bars"></div>
+    </section>
+  </div>
+  <section class="card about">
+    <h2 data-t="about"></h2>
+    <ul id="aboutList"></ul>
+  </section>
+</main>
+<div id="tip" role="status" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

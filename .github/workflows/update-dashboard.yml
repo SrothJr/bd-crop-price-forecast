@@ -1,0 +1,64 @@
+name: Update dashboard
+
+# Friday: the market week ends on Thursday. Monday: picks up markets that reported late.
+# Two runs a week also keep the raw-data cache alive (GitHub drops caches unused for 7 days).
+on:
+  schedule:
+    - cron: "17 8 * * 5"
+    - cron: "17 8 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150  # the first run downloads every day since June 2025
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv sync --locked
+      - run: uv run pytest -q
+
+      - name: Restore downloaded days
+        uses: actions/cache/restore@v6
+        with:
+          path: data/raw/dam
+          key: dam-raw-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: dam-raw-
+      - name: Download new days from DAM
+        run: uv run python scripts/download_dam.py
+      - name: Keep downloaded days, even if the download stopped halfway
+        if: always() && hashFiles('data/raw/dam/daily/*.gz') != ''
+        uses: actions/cache/save@v6
+        with:
+          path: data/raw/dam
+          key: dam-raw-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - run: uv run python scripts/build_weekly.py
+      - run: uv run python scripts/run_weekly_ranges.py > /dev/null
+      - name: Build the dashboard data, or stop if it looks broken
+        run: uv run python scripts/build_dashboard_data.py --check
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dashboard
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
