@@ -155,12 +155,15 @@ def summarize(res: pd.DataFrame, by: list[str], reference: str = "last_value") -
 
 
 def paired_bootstrap(
-    res: pd.DataFrame, a: str, b: str, n_boot: int = 2000, seed: int = 0
+    res: pd.DataFrame, a: str, b: str, n_boot: int = 2000, seed: int = 0, block: int = 1
 ) -> dict[str, float]:
     """Mean of |err_a| - |err_b| (in % points) with a 95% CI, resampling *origins*.
 
     Errors of different items in the same month are correlated (one shock moves many prices),
     so the independent unit is the origin month, not the row.
+
+    `block` > 1 resamples runs of that many neighbouring origins (circular block bootstrap). Needed
+    when forecasts overlap: weekly origins with an 8-week horizon share 7 of their 8 weeks.
     """
     key = ["series", "origin", "h"]
     pa = res[res["model"] == a].set_index(key)["abs_err"]
@@ -168,7 +171,9 @@ def paired_bootstrap(
     diff = (pa - pb).dropna() * 100
     per_origin = diff.groupby(level="origin").agg(["sum", "size"])
     rng = np.random.default_rng(seed)
-    idx = rng.integers(0, len(per_origin), size=(n_boot, len(per_origin)))
+    n = len(per_origin)
+    starts = rng.integers(0, n, size=(n_boot, -(-n // block)))
+    idx = ((starts[..., None] + np.arange(block)) % n).reshape(n_boot, -1)[:, :n]
     sums, sizes = per_origin["sum"].values[idx].sum(1), per_origin["size"].values[idx].sum(1)
     boot = sums / sizes
     lo, hi = np.percentile(boot, [2.5, 97.5])
