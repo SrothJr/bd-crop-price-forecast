@@ -2,10 +2,11 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from bdprice.ablations import ABLATIONS, FEATURE_GROUPS, REFERENCE
 from bdprice.backtest import anchors, backtest
 from bdprice.baselines import last_value
 from bdprice.features import build_rows
-from bdprice.models import GlobalGBM
+from bdprice.models import FEATURES, GlobalGBM
 from bdprice.panel import monthly_index
 
 
@@ -59,3 +60,30 @@ def test_model_learns_a_simple_signal():
     res = backtest(w, {"last_value": last_value, "gbm": model}, origins=list(idx[-6:-3]))
     gbm = res[res["model"] == "gbm"]
     assert (gbm["pred"] - gbm["true"]).abs().max() < 0.005
+
+
+def _predict(w, **kw):
+    return GlobalGBM(CATEGORY, **kw)(w, anchors(w), (1, 2, 3))
+
+
+def test_shrink_scales_predictions():
+    w = make_wide()
+    pd.testing.assert_frame_equal(_predict(w, shrink=0.5), _predict(w) * 0.5)
+
+
+def test_min_months_falls_back_to_last_value_for_short_items_only():
+    w = make_wide()
+    w.loc[w.index[:-5], "s0"] = np.nan  # s0 has 5 observed months
+    full, gated = _predict(w), _predict(w, min_months=6)
+    assert (gated.loc["s0"] == 0).all() and (full.loc["s0"] != 0).any()
+    pd.testing.assert_frame_equal(gated.drop("s0"), full.drop("s0"))
+
+
+def test_level_target_returns_log_changes():
+    pred = _predict(make_wide(), target="level")
+    assert pred.notna().all().all() and pred.abs().max().max() < 1  # a change, not a price near 100
+
+
+def test_ablations_change_exactly_one_setting_and_cover_all_features():
+    assert all(len(kw) == (name != REFERENCE) for name, (_, kw) in ABLATIONS.items())
+    assert sorted(sum(FEATURE_GROUPS.values(), ["h"])) == sorted(FEATURES)

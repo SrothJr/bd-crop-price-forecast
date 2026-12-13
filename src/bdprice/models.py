@@ -6,6 +6,7 @@ backtest origin on rows whose target is already known at that origin.
 
 from dataclasses import dataclass, field
 
+import numpy as np
 import pandas as pd
 from sklearn.ensemble import HistGradientBoostingRegressor
 
@@ -39,7 +40,14 @@ class GlobalGBM:
     features: list[str] = field(default_factory=lambda: list(FEATURES))
     params: dict = field(default_factory=lambda: dict(DEFAULT_PARAMS))
     history_months: int | None = None  # ablation: train only on the last N months
+    target: str = "log_change"  # ablation: "level" predicts the raw price in BDT instead
+    min_months: int = 0  # items with fewer observed months get "no change" (last value) instead
+    shrink: float = 1.0  # multiply predicted changes by this; 0 = last value, 1 = trust the model fully
     last_fit: dict = field(default_factory=dict, repr=False)
+
+    def __post_init__(self):
+        if self.target not in ("log_change", "level"):
+            raise ValueError(f"unknown target {self.target!r}")
 
     def __call__(self, hist: pd.DataFrame, anchor: pd.Series, horizons) -> pd.DataFrame:
         origin = hist.index[-1]
@@ -49,9 +57,16 @@ class GlobalGBM:
         train = rows[(rows["date"] <= latest_t) & rows["target"].notna()]
         if self.history_months is not None:
             train = train[train["date"] > origin - pd.DateOffset(months=self.history_months)]
-        model = HistGradientBoostingRegressor(**self.params).fit(train[self.features], train["target"])
+        y, features = train["target"], self.features
+        if self.target == "level":  # a level model needs to know the current level
+            y, features = np.exp(train["target"] + train["log_anchor"]), [*self.features, "log_anchor"]
+        model = HistGradientBoostingRegressor(**self.params).fit(train[features], y)
 
         test = rows[(rows["date"] == origin) & rows["series"].isin(anchor.index)]
-        pred = pd.Series(model.predict(test[self.features]), index=[test["series"], test["h"]])
+        raw = model.predict(test[features])
+        if self.target == "level":
+            raw = np.log(np.clip(raw, 0.01, None)) - test["log_anchor"].values
+        raw = np.where(test["months_observed"] >= self.min_months, raw * self.shrink, 0.0)
+        pred = pd.Series(raw, index=[test["series"], test["h"]])
         self.last_fit = {"origin": origin, "n_train": len(train), "model": model}
         return pred.unstack("h").reindex(anchor.index)

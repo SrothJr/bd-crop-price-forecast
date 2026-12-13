@@ -1,0 +1,73 @@
+config,group,h,mae_pct,vs_last_diff,vs_last_lo,vs_last_hi,vs_ref_diff,vs_ref_lo,vs_ref_hi
+reference,reference,all,13.627,1.739,0.668,3.652,0.0,0.0,0.0
+reference,reference,1,10.786,1.457,0.519,3.094,0.0,0.0,0.0
+reference,reference,2,13.671,2.291,0.761,4.565,0.0,0.0,0.0
+reference,reference,3,17.358,1.523,0.139,3.725,0.0,0.0,0.0
+last_24_months,history window,all,13.633,1.745,0.56,3.578,0.006,-0.285,0.35
+last_24_months,history window,1,10.908,1.579,0.665,2.847,0.122,-0.455,0.504
+last_24_months,history window,2,13.282,1.902,0.669,3.661,-0.389,-1.01,0.105
+last_24_months,history window,3,17.631,1.796,-0.233,4.686,0.274,-0.531,1.072
+last_36_months,history window,all,13.673,1.785,0.538,3.864,0.046,-0.186,0.318
+last_36_months,history window,1,10.67,1.341,0.581,2.531,-0.116,-0.698,0.261
+last_36_months,history window,2,13.448,2.068,0.698,4.022,-0.223,-0.628,0.128
+last_36_months,history window,3,17.908,2.073,-0.345,5.631,0.55,-0.484,1.906
+level_target,target,all,18.8,6.911,4.201,9.378,5.172,2.921,7.375
+level_target,target,1,15.652,6.323,4.413,8.298,4.865,2.586,7.29
+level_target,target,2,18.268,6.888,4.133,10.425,4.597,2.916,6.815
+level_target,target,3,23.554,7.719,3.783,10.531,6.197,3.101,8.773
+drop_own_momentum,features,all,14.14,2.251,0.723,4.441,0.512,-0.309,1.175
+drop_own_momentum,features,1,10.708,1.379,0.281,3.251,-0.078,-0.693,0.642
+drop_own_momentum,features,2,14.445,3.065,0.977,5.849,0.774,-0.264,1.723
+drop_own_momentum,features,3,18.375,2.54,0.812,4.925,1.018,0.495,1.528
+drop_volatility,features,all,13.419,1.53,0.4,3.356,-0.209,-0.358,0.02
+drop_volatility,features,1,10.655,1.326,0.388,2.974,-0.132,-0.389,0.112
+drop_volatility,features,2,13.481,2.101,0.621,4.212,-0.19,-0.441,0.09
+drop_volatility,features,3,17.026,1.191,-0.217,3.306,-0.331,-0.458,-0.196
+drop_market_momentum,features,all,13.848,1.96,0.713,3.956,0.221,-0.078,0.501
+drop_market_momentum,features,1,10.858,1.529,0.634,2.875,0.072,-0.375,0.448
+drop_market_momentum,features,2,13.998,2.618,0.851,5.289,0.327,-0.135,0.851
+drop_market_momentum,features,3,17.662,1.827,0.135,4.462,0.305,-0.065,0.714
+drop_season,features,all,14.718,2.829,0.901,5.198,1.09,0.143,2.039
+drop_season,features,1,11.369,2.041,0.762,3.494,0.583,-0.351,1.237
+drop_season,features,2,15.112,3.732,1.564,6.326,1.441,0.196,2.528
+drop_season,features,3,18.747,2.912,0.106,6.148,1.389,-0.21,2.951
+drop_data_age,features,all,13.944,2.055,0.625,4.093,0.316,-0.081,0.678
+drop_data_age,features,1,11.069,1.741,0.626,3.404,0.283,-0.059,0.579
+drop_data_age,features,2,14.09,2.71,1.034,5.123,0.419,-0.017,0.8
+drop_data_age,features,3,17.608,1.773,0.009,4.288,0.25,-0.269,0.758
+drop_category,features,all,13.107,1.218,0.424,2.393,-0.521,-1.313,-0.034
+drop_category,features,1,10.651,1.322,0.409,2.564,-0.136,-0.591,0.059
+drop_category,features,2,12.919,1.538,0.624,2.709,-0.752,-1.851,0.025
+drop_category,features,3,16.573,0.738,-0.108,2.059,-0.784,-1.638,-0.265
+drop_item_id,features,all,12.765,0.876,0.04,2.301,-0.863,-1.446,-0.408
+drop_item_id,features,1,9.734,0.405,-0.096,1.432,-1.053,-1.819,-0.5
+drop_item_id,features,2,12.624,1.243,-0.065,3.135,-1.047,-1.632,-0.414
+drop_item_id,features,3,16.944,1.109,-0.1,2.976,-0.413,-0.743,-0.22
+shrink_0.25,shrink to no change,all,12.264,0.376,0.119,0.81,-1.363,-2.842,-0.542
+shrink_0.25,shrink to no change,1,9.639,0.31,0.044,0.733,-1.148,-2.361,-0.465
+shrink_0.25,shrink to no change,2,11.909,0.529,0.18,1.035,-1.762,-3.529,-0.581
+shrink_0.25,shrink to no change,3,16.135,0.3,0.003,0.777,-1.223,-2.931,-0.156
+shrink_0.5,shrink to no change,all,12.684,0.795,0.266,1.702,-0.944,-1.943,-0.392
+shrink_0.5,shrink to no change,1,9.974,0.645,0.141,1.488,-0.813,-1.605,-0.369
+shrink_0.5,shrink to no change,2,12.467,1.087,0.363,2.147,-1.204,-2.417,-0.398
+shrink_0.5,shrink to no change,3,16.518,0.683,0.01,1.746,-0.839,-1.972,-0.143
+shrink_0.75,shrink to no change,all,13.14,1.252,0.453,2.651,-0.487,-0.989,-0.209
+shrink_0.75,shrink to no change,1,10.362,1.033,0.308,2.273,-0.424,-0.82,-0.205
+shrink_0.75,shrink to no change,2,13.051,1.671,0.547,3.333,-0.62,-1.232,-0.214
+shrink_0.75,shrink to no change,3,16.929,1.093,0.053,2.733,-0.429,-0.992,-0.086
+min_6_months,history gate,all,13.156,1.268,0.612,2.247,-0.471,-1.362,0.062
+min_6_months,history gate,1,10.762,1.433,0.652,2.997,-0.024,-0.419,0.337
+min_6_months,history gate,2,12.829,1.449,0.725,2.482,-0.842,-2.256,-0.012
+min_6_months,history gate,3,16.688,0.853,0.153,1.641,-0.67,-2.084,0.138
+min_12_months,history gate,all,11.908,0.019,0.001,0.042,-1.72,-3.608,-0.652
+min_12_months,history gate,1,9.35,0.022,0.002,0.058,-1.436,-3.046,-0.495
+min_12_months,history gate,2,11.397,0.016,-0.006,0.046,-2.274,-4.524,-0.758
+min_12_months,history gate,3,15.854,0.019,0.004,0.039,-1.503,-3.689,-0.125
+min_24_months,history gate,all,11.908,0.019,0.001,0.042,-1.72,-3.608,-0.652
+min_24_months,history gate,1,9.35,0.022,0.002,0.058,-1.436,-3.046,-0.495
+min_24_months,history gate,2,11.397,0.016,-0.006,0.046,-2.274,-4.524,-0.758
+min_24_months,history gate,3,15.854,0.019,0.004,0.039,-1.503,-3.689,-0.125
+smaller_trees,capacity,all,13.061,1.172,0.161,2.414,-0.567,-1.36,0.125
+smaller_trees,capacity,1,10.175,0.847,0.097,2.077,-0.611,-1.43,0.05
+smaller_trees,capacity,2,12.914,1.534,0.371,2.875,-0.757,-2.011,0.344
+smaller_trees,capacity,3,17.053,1.218,-0.057,2.704,-0.304,-0.961,0.428
