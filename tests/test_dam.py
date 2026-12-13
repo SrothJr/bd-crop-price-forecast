@@ -60,6 +60,13 @@ def test_change_ignores_a_market_that_joins():
     assert p["n_chg_1w"].iloc[1] == 1
 
 
+def test_late_is_the_last_day_against_the_week_median():
+    days = [row(f"2026-01-{d:02d}", r=(p, p)) for d, p in ((4, 100), (5, 100), (8, 120), (6, 100))]
+    _, _, panel = build(pd.DataFrame(days), LOOKUPS)
+    late = panel.loc[(panel["division"] == "Dhaka") & (panel["price_type"] == "retail"), "late"]
+    assert late.tolist() == pytest.approx([np.log(1.2)])
+
+
 def test_change_is_the_mean_and_spans_a_skipped_week():
     days = [row("2026-01-01", market=m, r=(100, 100)) for m in (1, 2, 3)]
     days += [row("2026-01-08", market=1, r=(100, 100))]  # 2 and 3 skip this week

@@ -1,7 +1,8 @@
 """Run the frozen weekly backtest and save predictions + a summary.
 
     uv run python scripts/run_weekly_backtest.py                 # baselines, validation window
-    uv run python scripts/run_weekly_backtest.py --split test    # final confirmation only
+    uv run python scripts/run_weekly_backtest.py --run weekly_models --models   # + fitted models
+    (add --split test only to confirm a final choice)
 
 Writes experiments/<run>/predictions_<split>.parquet (git-ignored) and summary_<split>.md (committed).
 """
@@ -14,6 +15,7 @@ from bdprice.backtest import paired_bootstrap, summarize
 from bdprice.dam_weekly import HORIZONS, NATIONAL
 from bdprice.data import PROCESSED_DIR, ROOT
 from bdprice.weekly_backtest import BASELINES, MIN_MARKETS, SPLITS, backtest, split_window
+from bdprice.weekly_models import MODELS
 
 
 def mae_table(res: pd.DataFrame, by: list[str]) -> str:
@@ -24,16 +26,30 @@ def mae_table(res: pd.DataFrame, by: list[str]) -> str:
     return table.round(2).to_markdown()
 
 
+def paired_table(res: pd.DataFrame, models: list[str], reference: str) -> str:
+    rows = []
+    for m in models:
+        if m == reference:
+            continue
+        for h in HORIZONS:
+            r = paired_bootstrap(res[res["h"] == h], m, reference, block=h)
+            rows.append({"model": m, "h": h, **{k: round(v, 2) if isinstance(v, float) else v for k, v in r.items()},
+                         "n_blocks": round(r["n_origins"] / h, 1)})
+    return pd.DataFrame(rows).to_markdown(index=False)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", default="weekly_baselines")
+    ap.add_argument("--models", action="store_true", help="add the fitted models")
     ap.add_argument("--split", choices=list(SPLITS), default="val",
                     help="val (default) for design decisions, test only to confirm a final choice")
     args = ap.parse_args()
 
     panel = pd.read_parquet(PROCESSED_DIR / "dam_weekly.parquet")
     origins, last_target = split_window(panel, args.split)
-    res = backtest(panel, BASELINES, origins, last_target)
+    models = BASELINES | (MODELS if args.models else {})
+    res = backtest(panel, models, origins, last_target)
 
     out = ROOT / "experiments" / args.run
     out.mkdir(parents=True, exist_ok=True)
@@ -47,14 +63,6 @@ def main() -> None:
                                   scored=("true", lambda t: t.notna().mean())).round(3)
     div, national = div.dropna(subset=["true"]), national.dropna(subset=["true"])
 
-    rows = []
-    for m in BASELINES:
-        if m == "last_value":
-            continue
-        for h in HORIZONS:
-            r = paired_bootstrap(div[div["h"] == h], m, "last_value", block=h)
-            rows.append({"model": m, "h": h, **{k: round(v, 2) if isinstance(v, float) else v for k, v in r.items()},
-                         "n_blocks": round(r["n_origins"] / h, 1)})
     bins = pd.cut(div["n_markets"], [0, 4, 9, 1000], labels=["3-4", "5-9", "10+"])
 
     sections = [
@@ -68,7 +76,11 @@ def main() -> None:
         "`n_blocks` = origins / horizon ≈ independent periods. With this few, the CIs are too narrow. In a simulation "
         "with no real difference, the \"95%\" CI covered 0 in 92 / 86 / 78 / 51% of runs at h = 1 / 2 / 4 / 8 "
         "(validation window sizes). Base claims on h = 1–2; h = 4 is a hint and h = 8 is only descriptive.",
-        pd.DataFrame(rows).to_markdown(index=False),
+        paired_table(div, list(models), "last_value"),
+        "## Paired difference vs latest day (the price a user already sees; < 0 = better)",
+        paired_table(div, list(models), "latest_day"),
+        "## Error (%) by item group and model, 1 week ahead",
+        (div[div["h"] == 1].pivot_table(index="group", columns="model", values="abs_err") * 100).round(2).to_markdown(),
         "## How many forecasts could be scored", scored.to_markdown(),
         "## Last value error (%) by price type", mae_table(div, ["price_type"]),
         "## Last value error (%) by item group", mae_table(div, ["group"]),

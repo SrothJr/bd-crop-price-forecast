@@ -89,6 +89,16 @@ def last_value(hist, now, horizons) -> pd.DataFrame:
     return pd.DataFrame(0.0, index=now.index, columns=list(horizons))
 
 
+def latest_day(hist, now, horizons) -> pd.DataFrame:
+    """Prices stay where they were on the last reported day, not at the week's median.
+
+    The fair reference for any model. Changes of weekly averages are autocorrelated even if daily prices
+    are a random walk (Working 1960), so a model can beat `last_value` without knowing anything a user
+    looking at today's price does not know.
+    """
+    return pd.DataFrame({h: now["late"] for h in horizons})
+
+
 def momentum(hist, now, horizons) -> pd.DataFrame:
     """The change of the last h weeks repeats over the next h weeks."""
     return pd.DataFrame({h: now[f"chg_{h}w"].fillna(0.0) for h in horizons})
@@ -106,4 +116,5 @@ def smooth(hist, now, horizons) -> pd.DataFrame:
     return pd.DataFrame({h: back for h in horizons})
 
 
-BASELINES = {"last_value": last_value, "momentum": momentum, "reversal": reversal, "smooth": smooth}
+BASELINES = {"last_value": last_value, "latest_day": latest_day, "momentum": momentum, "reversal": reversal,
+             "smooth": smooth}

@@ -26,7 +26,7 @@ uv run python scripts/download_dam.py  # daily DAM market prices (first run: lon
 uv run python scripts/build_weekly.py  # weekly panel by item, division and price type
 uv run pytest -q                      # run the tests
 uv run python scripts/run_backtest.py --run gbm --gbm  # backtest baselines + model (validation window)
-uv run python scripts/run_weekly_backtest.py # weekly backtest of the baselines (validation window)
+uv run python scripts/run_weekly_backtest.py --run weekly_models --models  # weekly backtest (validation window)
 uv run python scripts/run_ablations.py # one-change-at-a-time model experiments
 uv run jupyter lab                    # explore notebooks/
 ```

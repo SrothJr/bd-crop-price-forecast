@@ -21,7 +21,7 @@ def week(i):
 def panel_from(markets):
     """markets: {market id: list of weekly prices, None = not reported}."""
     rows = [{"week": week(i), "division_id": 6, "market_id": m, "commodity_id": 9, "base_unit": "kg",
-             "price_type": "retail", "price": float(p)}
+             "price_type": "retail", "price": float(p), "last_price": float(p)}
             for m, prices in markets.items() for i, p in enumerate(prices) if p is not None]
     return weekly_panel(pd.DataFrame(rows), LOOKUPS)
 

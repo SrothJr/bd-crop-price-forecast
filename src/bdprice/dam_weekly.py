@@ -59,9 +59,10 @@ def flag_bad(long: pd.DataFrame) -> pd.DataFrame:
 
 def market_weeks(long: pd.DataFrame) -> pd.DataFrame:
     """Median over the days of the week: holidays empty some days, so no single weekday is reliable."""
-    good = long[~long["bad_spread"] & ~long["is_outlier"]]
+    good = long[~long["bad_spread"] & ~long["is_outlier"]].sort_values("date", kind="stable")
     key = ["week", "division_id", "market_id", "commodity_id", "base_unit", "price_type"]
-    return good.groupby(key, as_index=False).agg(price=("price", "median"), n_days=("price", "size"))
+    return good.groupby(key, as_index=False).agg(
+        price=("price", "median"), last_price=("price", "last"), n_days=("price", "size"))
 
 
 def same_market_change(mw: pd.DataFrame, by: list[str], weeks: int) -> pd.DataFrame:
@@ -90,6 +91,9 @@ def weekly_panel(mw: pd.DataFrame, lookups: dict) -> pd.DataFrame:
     for frame in (mw, mw.assign(division=NATIONAL)):
         g = frame.groupby(["week", *PANEL_KEY]).agg(price=("price", "median"), n_markets=("market_id", "nunique"))
         g = g.join([same_market_change(frame, PANEL_KEY, h) for h in HORIZONS])
+        # How far each market's latest day is from its own week median: news the week median lags behind.
+        late = np.log(frame["last_price"] / frame["price"])
+        g = g.join(frame.assign(late=late).groupby(["week", *PANEL_KEY])["late"].mean())
         parts.append(g.reset_index())
     out = pd.concat(parts, ignore_index=True)
     items = pd.DataFrame(lookups["commodityNameList"])
