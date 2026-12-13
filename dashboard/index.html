@@ -3,59 +3,97 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bangladesh food price outlook</title>
-<meta name="description" content="Latest market price and likely price range for food items in every division of Bangladesh.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M2 12 6 8l3 2 5-6' fill='none' stroke='%23257de0' stroke-width='2'/></svg>">
+<title>Bazaar price forecast</title>
+<meta name="description" content="Today's market price, a predicted price and a likely range for 222 food items in every division of Bangladesh.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='4' fill='%23ffc42e'/><path d='M3 11 6.5 7.5 9 9.5 13 4.5' fill='none' stroke='%23d81159' stroke-width='2.4' stroke-linecap='round'/></svg>">
+<link rel="preload" href="fonts/BalooDa2-500-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <div>
-    <h1 data-t="title"></h1>
-    <p class="muted" id="asof"></p>
+<header class="stall">
+  <div class="awning" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="top">
+      <h1 data-t="title"></h1>
+      <button id="lang" type="button" class="plain"></button>
+    </div>
+    <p class="lead" data-t="lead"></p>
+    <nav id="popular" class="crates"></nav>
   </div>
-  <button id="lang" type="button"></button>
 </header>
-<main>
+
+<main class="wrap">
   <p id="stale" class="notice" hidden></p>
   <p id="error" class="notice" hidden></p>
-  <form class="filters" onsubmit="return false">
-    <label><span data-t="item"></span><select id="item"></select></label>
-    <label><span data-t="place"></span><select id="place"></select></label>
-    <label><span data-t="market"></span><select id="type"></select></label>
-    <label><span data-t="period"></span><select id="period"></select></label>
-  </form>
-  <nav id="popular" class="chips"></nav>
   <div id="content" hidden>
-    <p id="fallback" class="notice" hidden></p>
-    <section class="card">
-      <p class="muted" id="heroLabel"></p>
-      <p class="hero"><span id="hero"></span> <small id="heroUnit"></small></p>
-      <p class="muted" id="heroNote"></p>
+    <section class="card board">
+      <div class="item">
+        <div id="art" class="art" aria-hidden="true"></div>
+        <div>
+          <h2 id="name"></h2>
+          <p id="where" class="dim"></p>
+        </div>
+      </div>
+      <div class="controls">
+        <label><span data-t="place"></span><select id="place"></select></label>
+        <div class="field"><span data-t="market" id="typeLabel"></span><div id="type" class="seg" role="group" aria-labelledby="typeLabel"></div></div>
+        <div class="field"><span data-t="source" id="sourceLabel"></span><div id="source" class="seg" role="group" aria-labelledby="sourceLabel"></div></div>
+      </div>
+      <p id="fallback" class="notice" hidden></p>
+      <div id="forecast">
+        <div id="horizon" class="seg big" role="group"></div>
+        <div class="now-next">
+          <div class="price today"><span id="todayLabel"></span><b id="today"></b><small id="unit"></small></div>
+          <svg class="arrow" viewBox="0 0 64 24" aria-hidden="true"><path d="M2 12h54M46 3l11 9-11 9" /></svg>
+          <div class="price next"><span id="nextLabel"></span><b id="next"></b><small id="verdict"></small></div>
+        </div>
+        <div id="meter" class="meter"></div>
+        <p id="trust" class="trust"></p>
+      </div>
     </section>
+
     <section class="card">
-      <h2 data-t="outlook"></h2>
-      <p class="muted" data-t="outlookNote"></p>
-      <div id="tiles" class="tiles"></div>
-    </section>
-    <section class="card">
-      <h2 data-t="chart"></h2>
-      <p class="muted" data-t="chartNote"></p>
+      <div class="row"><h2 data-t="chart"></h2><div id="period" class="seg" role="group"></div></div>
+      <p class="legend" id="legend"></p>
       <div id="chart" class="chart"></div>
       <details><summary data-t="table"></summary><div id="table" class="scroll"></div></details>
     </section>
-    <section class="card">
-      <h2 data-t="compare"></h2>
-      <p class="muted" data-t="compareNote"></p>
-      <div id="bars"></div>
-    </section>
   </div>
-  <section class="card about">
+</main>
+
+<section class="whatif" id="whatif" hidden>
+  <div class="wrap">
+    <h2 data-t="whatif"></h2>
+    <p class="lead" data-t="whatifLead"></p>
+    <div id="scenario" class="seg big" role="group"></div>
+    <label id="oilBox" class="oil" hidden><span id="oilLabel"></span><input id="oil" type="range" min="-50" max="150" step="5"></label>
+    <div class="two">
+      <div><p id="ifText" class="say"></p><div id="ifMeters"></div></div>
+      <div><h3 data-t="happened"></h3><div id="events"></div><p class="small" data-t="happenedNote"></p></div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap" id="more" hidden>
+  <section class="card">
+    <h2 data-t="compare"></h2>
+    <p class="dim" id="compareNote"></p>
+    <div id="bars"></div>
+  </section>
+  <section class="about">
     <h2 data-t="about"></h2>
-    <ul id="aboutList"></ul>
+    <div id="aboutList"></div>
   </section>
 </main>
+
+<dialog id="picker">
+  <div class="row"><h2 data-t="allItems"></h2><button id="close" type="button" class="plain" data-t="close"></button></div>
+  <input id="search" type="search" autocomplete="off">
+  <div id="list"></div>
+</dialog>
 <div id="tip" role="status" hidden></div>
+<script src="art.js"></script>
+<script src="text.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

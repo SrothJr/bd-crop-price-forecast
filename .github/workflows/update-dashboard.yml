@@ -41,7 +41,17 @@ jobs:
           key: dam-raw-${{ github.run_id }}-${{ github.run_attempt }}
 
       - run: uv run python scripts/build_weekly.py
-      - run: uv run python scripts/run_weekly_ranges.py > /dev/null
+      # separate cache: changing the path list of the DAM cache would throw away its 45-minute download
+      - uses: actions/cache@v6
+        with:
+          path: data/raw/tcb
+          key: tcb-raw-${{ github.run_id }}
+          restore-keys: tcb-raw-
+      # TCB and WFP are extras: the page is published without them if they fail
+      - run: uv run python scripts/download_tcb.py
+        continue-on-error: true
+      - run: uv run python scripts/download_wfp.py && uv run python scripts/build_dataset.py
+        continue-on-error: true
       - name: Build the dashboard data, or stop if it looks broken
         run: uv run python scripts/build_dashboard_data.py --check
 
