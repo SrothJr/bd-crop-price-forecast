@@ -13,12 +13,17 @@ that updates automatically.
   Source: [Humanitarian Data Exchange](https://data.humdata.org/dataset/wfp-food-prices-for-bangladesh),
   World Food Programme, licensed CC BY-IGO.
 
+- **DAM market prices** (Department of Agricultural Marketing, Government of Bangladesh): daily wholesale and
+  retail prices from about 120 markets in all 8 divisions, from the public report pages of moa-services.com.
+
 ## Setup
 
 ```bash
 uv sync                               # create .venv and install dependencies
 uv run python scripts/download_wfp.py # fetch the raw data into data/raw/
 uv run python scripts/build_dataset.py # clean it into data/processed/
+uv run python scripts/download_dam.py  # daily DAM market prices (first run: long; then incremental)
+uv run python scripts/build_weekly.py  # weekly panel by item, division and price type
 uv run pytest -q                      # run the tests
 uv run python scripts/run_backtest.py --run gbm --gbm  # backtest baselines + model (validation window)
 uv run python scripts/run_ablations.py # one-change-at-a-time model experiments
