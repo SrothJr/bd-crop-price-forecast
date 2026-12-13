@@ -11,7 +11,7 @@
 Results use the same columns as the monthly backtest, so `summarize` and `paired_bootstrap` are shared.
 """
 
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 
 import numpy as np
 import pandas as pd
@@ -46,6 +46,26 @@ def split_window(panel: pd.DataFrame, split: str) -> tuple[list[pd.Timestamp], p
     return list(weeks[:-1]), last_target
 
 
+def origin_steps(panel, origins, last_target, horizons=HORIZONS, min_markets=MIN_MARKETS) -> Iterator[tuple]:
+    """The protocol itself. Yields, per origin: (rows up to the origin, forecastable rows at the origin,
+    descriptive columns for the results, {h: true change}) for the horizons whose target may be scored."""
+    panel = add_series(panel)
+    by_week = {week: rows.set_index("series") for week, rows in panel.groupby("week")}
+    for origin in origins:
+        now = by_week[origin]
+        now = now[now["n_markets"] >= min_markets]
+        truth = {}
+        for h in horizons:
+            target_week = origin + pd.Timedelta(weeks=h)
+            if target_week <= last_target:
+                then = by_week[target_week].reindex(now.index)
+                truth[h] = then[f"chg_{h}w"].where(then[f"n_chg_{h}w"] >= min_markets)
+        if truth:
+            base = now[["item", "group", "price_type", "division", "n_markets"]].assign(
+                origin=origin, anchor=now["price"])
+            yield panel[panel["week"] <= origin], now, base, truth
+
+
 def backtest(
     panel: pd.DataFrame,
     forecasters: dict[str, Forecaster],
@@ -56,25 +76,11 @@ def backtest(
 ) -> pd.DataFrame:
     """One row per (model, series, origin, h). Pairs without a usable truth keep true = NaN, so that
     the share of forecasts that could be scored stays visible; metrics skip them."""
-    panel = add_series(panel)
-    by_week = {week: rows.set_index("series") for week, rows in panel.groupby("week")}
     out = []
-    for origin in origins:
-        hist = panel[panel["week"] <= origin]
-        now = by_week[origin]
-        now = now[now["n_markets"] >= min_markets]
-        live = [h for h in horizons if origin + pd.Timedelta(weeks=h) <= last_target]
-        if not live:
-            continue
-        base = now[["item", "group", "price_type", "division", "n_markets"]].assign(
-            origin=origin, anchor=now["price"])
-        truth = {}
-        for h in live:
-            then = by_week[origin + pd.Timedelta(weeks=h)].reindex(now.index)
-            truth[h] = then[f"chg_{h}w"].where(then[f"n_chg_{h}w"] >= min_markets)
+    for hist, now, base, truth in origin_steps(panel, origins, last_target, horizons, min_markets):
         for name, forecast in forecasters.items():
-            pred = forecast(hist, now, tuple(live)).reindex(now.index)
-            out += [base.assign(model=name, h=h, pred=pred[h], true=truth[h]) for h in live]
+            pred = forecast(hist, now, tuple(truth)).reindex(now.index)
+            out += [base.assign(model=name, h=h, pred=pred[h], true=truth[h]) for h in truth]
     res = pd.concat(out).reset_index()
     res["abs_err"] = (res["pred"] - res["true"]).abs()
     return res

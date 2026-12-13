@@ -14,7 +14,8 @@ that updates automatically.
   World Food Programme, licensed CC BY-IGO.
 
 - **DAM market prices** (Department of Agricultural Marketing, Government of Bangladesh): daily wholesale and
-  retail prices from about 120 markets in all 8 divisions, from the public report pages of moa-services.com.
+  retail prices from about 120 markets in all 8 divisions, from the public report pages of moa-services.com. Older monthly averages (2008–2023) for 15 items come from
+  market.dam.gov.bd (`scripts/download_dam_old.py`, several hours).
 
 ## Setup
 
@@ -27,6 +28,7 @@ uv run python scripts/build_weekly.py  # weekly panel by item, division and pric
 uv run pytest -q                      # run the tests
 uv run python scripts/run_backtest.py --run gbm --gbm  # backtest baselines + model (validation window)
 uv run python scripts/run_weekly_backtest.py --run weekly_models --models  # weekly backtest (validation window)
+uv run python scripts/run_weekly_ranges.py # 80% price ranges and their coverage (validation window)
 uv run python scripts/run_ablations.py # one-change-at-a-time model experiments
 uv run jupyter lab                    # explore notebooks/
 ```
