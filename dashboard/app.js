@@ -296,7 +296,11 @@ function drawWhatIf(s) {
     const start = state.sc === "war" ? t().ifWar(o, weeks(h)) : state.sc === "flare" ? t().ifFlare(o, weeks(h)) : t().ifCustom(o);
     const same = Math.abs(b.p / a.p - 1) < .005 || taka(a.p) === taka(b.p);
     $("ifText").textContent = `${start} ${same ? t().ifSame(weeks(h), taka(b.p)) : t().ifMoves(weeks(h), taka(a.p), taka(b.p))}`;
-    const lanes = [[t().laneNormal, a], [t().laneShock, b]].map(([name, r]) => { const box = el("div", { className: "meter" }); meter(box, r, s.latest, [a, b], t().likely); return el("div", { className: "lane" }, el("p", {}, name), box); });
+    // One scale for every scenario this item and horizon can show (both events, the slider's ends), so switching
+    // scenario or dragging the slider moves only the shocked bar; the bar without the shock stays put.
+    const oils = [...Object.values(sc.events).map(e => e.oil[h]), $("oil").min / 100, $("oil").max / 100];
+    const frame = [a, ...oils.map(v => shocked(s, h, v))];
+    const lanes = [[t().laneNormal, a], [t().laneShock, b]].map(([name, r]) => { const box = el("div", { className: "meter" }); meter(box, r, s.latest, frame, t().likely); return el("div", { className: "lane" }, el("p", {}, name), box); });
     $("ifMeters").replaceChildren(...lanes, el("p", { className: "small" }, b.known ? t().effectKnown(when(ms(sc.history[0]), { year: "numeric" })) : t().effectUnknown));
   }
   const dam = s.source === "dam" ? s : item.series["retail|Dhaka"] || item.series[`retail|${meta.national}`] || Object.values(item.series)[0];
