@@ -24,3 +24,6 @@ dashboard/dist/
 
 # Experiment outputs (summaries are committed)
 experiments/**/*.parquet
+
+# Private working notes (not published)
+PLAN.md
