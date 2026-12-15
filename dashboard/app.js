@@ -168,6 +168,8 @@ function render() {
     $("verdict").textContent = Math.abs(move) < FLAT ? t().same : t()[move > 0 ? "up" : "down"](pct(Math.abs(move)));
     meter($("meter"), a, s.latest, [a, { lo: s.latest, hi: s.latest }], t().likely);
   }
+  // prices of 1,000 taka and more get smaller digits, so today and the prediction stay on one line
+  document.querySelector(".now-next").classList.toggle("long", Math.max(taka(s.latest).length, s.ahead ? taka(s.ahead[h].p).length : 0) > 4);
   trust(s, h);
   segment("period", ["m6", "y1", "full"].map(x => [x, t()[x]]), state.period, v => ({ period: v }));
   drawChart(s);

@@ -60,11 +60,13 @@ select option { background: var(--card); color: var(--ink); }
 .seg button:disabled { opacity: .45; cursor: not-allowed; }
 .seg.big button { min-height: 48px; padding: 0 22px; font-size: 1.0625rem; }
 
-.now-next { display: flex; align-items: center; gap: clamp(14px, 4vw, 48px); margin: 20px 0 8px; }
+.now-next { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(14px, 4vw, 48px); margin: 20px 0 8px; }
 .price { display: grid; }
 .price span { font-weight: 600; }
 .price b { font-weight: 800; line-height: 1; font-size: clamp(2.9rem, 8vw, 5rem); color: var(--teal); }
 .price.next b { font-size: clamp(3.5rem, 11vw, 7rem); color: var(--pink); }
+.now-next.long .price b { font-size: clamp(2.4rem, 6vw, 3.75rem); }
+.now-next.long .price.next b { font-size: clamp(2.9rem, 8vw, 5rem); }
 .price small { font-size: 1.0625rem; font-weight: 600; }
 .arrow { width: clamp(36px, 8vw, 84px); flex: none; }
 .arrow path { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
@@ -76,7 +78,7 @@ select option { background: var(--card); color: var(--ink); }
 .meter .end { top: 64px; }
 .meter .cap { top: 2px; color: var(--ink); }
 #forecast { display: grid; grid-template-columns: 1fr minmax(260px, 340px); column-gap: 40px; }
-#forecast > * { grid-column: 1; }
+#forecast > * { grid-column: 1; min-width: 0; }
 #forecast > #horizon { justify-self: start; }
 #forecast > #meter { grid-column: 1 / -1; }
 #forecast > .trust { grid-column: 2; grid-row: 1 / span 2; align-self: end; background: var(--page); border-radius: 20px; padding: 18px 22px; margin-bottom: 8px; }
@@ -135,8 +137,8 @@ dialog::backdrop { background: rgba(58, 11, 44, .6); }
   .crates { display: flex; overflow-x: auto; margin-inline: calc(-1 * max(4vw, 16px)); padding: 6px max(4vw, 16px); scrollbar-width: none; }
   .crates button { flex: 0 0 96px; }
   .two { grid-template-columns: 1fr; }
-  #forecast { display: block; }
 }
+@media (max-width: 1000px) { #forecast { display: block; } }  /* side by side, big prices run into the track record */
 @media (max-width: 560px) {
   body { font-size: 16px; }
   .awning { --w: 40px; }
