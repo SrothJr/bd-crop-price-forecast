@@ -1,121 +1,121 @@
 item,name,price_type,months,driver,beta,se,n_months,n_years,effect,effect_se
-612,Boro-Medium,retail,1,oil,-0.0431,0.0432,63,7,-0.0363,0.0397
-612,Boro-Medium,retail,1,taka,0.2289,0.6841,63,7,0.0048,0.0989
-612,Boro-Medium,wholesale,1,oil,-0.0413,0.0626,63,7,-0.0296,0.0531
-612,Boro-Medium,wholesale,1,taka,0.227,0.7265,63,7,0.0042,0.0991
-616,Boro-Coarse,retail,1,oil,-0.07,0.055,63,7,-0.0537,0.0482
-616,Boro-Coarse,retail,1,taka,0.0559,0.7524,63,7,0.001,0.0991
-616,Boro-Coarse,wholesale,1,oil,-0.076,0.0583,63,7,-0.0567,0.0504
-616,Boro-Coarse,wholesale,1,taka,0.0482,0.7857,63,7,0.0008,0.0992
-676,Farm-raised Hen,retail,1,oil,0.1722,0.1552,63,7,0.0505,0.0841
-676,Farm-raised Hen,retail,1,taka,0.1686,1.5645,63,7,0.0007,0.0998
-676,Farm-raised Hen,wholesale,1,oil,0.1909,0.1694,63,7,0.0493,0.0861
-676,Farm-raised Hen,wholesale,1,taka,0.161,2.0183,63,7,0.0004,0.0999
-682,Egg Farm-Red,retail,1,oil,0.0286,0.084,63,7,0.0168,0.0643
-682,Egg Farm-Red,retail,1,taka,0.5764,2.5248,63,7,0.0009,0.0999
-682,Egg Farm-Red,wholesale,1,oil,0.0194,0.0928,63,7,0.0104,0.068
-682,Egg Farm-Red,wholesale,1,taka,0.5866,2.8639,63,7,0.0007,0.0999
-797,Masur-Imported,retail,1,oil,-0.0268,0.0427,63,7,-0.0226,0.0393
-797,Masur-Imported,retail,1,taka,0.0678,0.4693,63,7,0.0029,0.0978
-797,Masur-Imported,wholesale,1,oil,-0.0323,0.0455,63,7,-0.0268,0.0414
-797,Masur-Imported,wholesale,1,taka,0.0148,0.4689,63,7,0.0006,0.0978
-818,Soybean,retail,1,oil,0.0189,0.0627,63,7,0.0135,0.0531
-818,Soybean,retail,1,taka,0.0378,0.3282,63,7,0.0032,0.0957
-818,Soybean,wholesale,1,oil,0.0148,0.0628,63,7,0.0106,0.0532
-818,Soybean,wholesale,1,taka,0.018,0.2923,63,7,0.0019,0.0946
-831,Onion-local,retail,1,oil,0.0584,0.2604,63,7,0.0075,0.0934
-831,Onion-local,retail,1,taka,-0.5759,6.0485,63,7,-0.0002,0.1
-831,Onion-local,wholesale,1,oil,0.0419,0.2613,63,7,0.0054,0.0934
-831,Onion-local,wholesale,1,taka,-0.5762,8.3177,63,7,-0.0001,0.1
-834,Garlic-local,retail,1,oil,0.2031,0.1702,63,7,0.0521,0.0862
-834,Garlic-local,retail,1,taka,1.014,3.2219,63,7,0.001,0.1
-834,Garlic-local,wholesale,1,oil,0.2171,0.1565,63,7,0.0629,0.0843
-834,Garlic-local,wholesale,1,taka,1.1205,3.2857,63,7,0.001,0.1
-837,Green Chili,retail,1,oil,-0.1801,0.3504,63,7,-0.0136,0.0962
-837,Green Chili,retail,1,taka,-5.6315,8.0388,63,7,-0.0009,0.1
-837,Green Chili,wholesale,1,oil,-0.2012,0.2592,63,7,-0.0261,0.0933
-837,Green Chili,wholesale,1,taka,-6.2759,8.5651,63,7,-0.0009,0.1
-840,Ginger-Imported,retail,1,oil,-0.3418,0.2243,63,7,-0.0567,0.0913
-840,Ginger-Imported,retail,1,taka,0.745,3.6951,63,7,0.0005,0.1
-840,Ginger-Imported,wholesale,1,oil,-0.3713,0.2602,63,7,-0.0478,0.0933
-840,Ginger-Imported,wholesale,1,taka,0.8154,4.4081,63,7,0.0004,0.1
-945,Potato (Holland) -,retail,1,oil,-0.1199,0.4915,42,6,-0.0048,0.098
-945,Potato (Holland) -,retail,1,taka,0.7028,5.8933,42,6,0.0002,0.1
-945,Potato (Holland) -,wholesale,1,oil,-0.1095,0.5841,42,6,-0.0031,0.0986
-945,Potato (Holland) -,wholesale,1,taka,1.098,6.0128,42,6,0.0003,0.1
-949,Brinjal - Superior Quality,retail,1,oil,0.1149,0.275,63,7,0.0134,0.094
-949,Brinjal - Superior Quality,retail,1,taka,0.0654,4.1107,63,7,0.0,0.1
-949,Brinjal - Superior Quality,wholesale,1,oil,0.1323,0.3344,63,7,0.0109,0.0958
-949,Brinjal - Superior Quality,wholesale,1,taka,0.1645,5.2827,63,7,0.0001,0.1
-951,Patal (Pointed Gourd),retail,1,oil,0.3538,0.1858,54,7,0.0795,0.0881
-951,Patal (Pointed Gourd),retail,1,taka,0.8513,3.4603,54,7,0.0007,0.1
-951,Patal (Pointed Gourd),wholesale,1,oil,0.4115,0.1979,54,7,0.0837,0.0892
-951,Patal (Pointed Gourd),wholesale,1,taka,0.9556,3.9019,54,7,0.0006,0.1
-958,Green Papaya,retail,1,oil,-0.041,0.095,63,7,-0.0215,0.0689
-958,Green Papaya,retail,1,taka,0.3349,2.0869,63,7,0.0008,0.0999
-958,Green Papaya,wholesale,1,oil,-0.0287,0.1168,63,7,-0.0121,0.076
-958,Green Papaya,wholesale,1,taka,0.4551,2.2347,63,7,0.0009,0.0999
-981,Tomato,retail,1,oil,0.2032,0.2586,63,7,0.0264,0.0933
-981,Tomato,retail,1,taka,0.4957,5.7311,63,7,0.0002,0.1
-981,Tomato,wholesale,1,oil,0.2398,0.3139,63,7,0.0221,0.0953
-981,Tomato,wholesale,1,taka,0.5949,4.5565,63,7,0.0003,0.1
-612,Boro-Medium,retail,2,oil,-0.1097,0.0825,62,7,-0.0653,0.0636
-612,Boro-Medium,retail,2,taka,0.1972,0.921,62,7,0.0023,0.0994
-612,Boro-Medium,wholesale,2,oil,-0.1079,0.0952,62,7,-0.0566,0.069
-612,Boro-Medium,wholesale,2,taka,0.1956,0.9176,62,7,0.0023,0.0994
-616,Boro-Coarse,retail,2,oil,-0.1872,0.1188,62,7,-0.0776,0.0765
-616,Boro-Coarse,retail,2,taka,-0.0766,0.64,62,7,-0.0018,0.0988
-616,Boro-Coarse,wholesale,2,oil,-0.2038,0.1326,62,7,-0.0739,0.0798
-616,Boro-Coarse,wholesale,2,taka,-0.1014,0.7203,62,7,-0.0019,0.0991
-676,Farm-raised Hen,retail,2,oil,0.1647,0.2464,62,7,0.0233,0.0927
-676,Farm-raised Hen,retail,2,taka,-0.062,2.6625,62,7,-0.0001,0.0999
-676,Farm-raised Hen,wholesale,2,oil,0.194,0.2641,62,7,0.0243,0.0935
-676,Farm-raised Hen,wholesale,2,taka,-0.0491,2.781,62,7,-0.0001,0.0999
-682,Egg Farm-Red,retail,2,oil,0.1988,0.0987,62,7,0.1007,0.0702
-682,Egg Farm-Red,retail,2,taka,1.0085,1.8789,62,7,0.0028,0.0999
-682,Egg Farm-Red,wholesale,2,oil,0.2078,0.1087,62,7,0.0953,0.0736
-682,Egg Farm-Red,wholesale,2,taka,1.0347,1.9091,62,7,0.0028,0.0999
-797,Masur-Imported,retail,2,oil,-0.1335,0.1216,62,7,-0.0539,0.0772
-797,Masur-Imported,retail,2,taka,-0.158,0.5979,62,7,-0.0043,0.0986
-797,Masur-Imported,wholesale,2,oil,-0.1526,0.1309,62,7,-0.0562,0.0795
-797,Masur-Imported,wholesale,2,taka,-0.2416,0.6604,62,7,-0.0054,0.0989
-818,Soybean,retail,2,oil,0.039,0.091,62,7,0.0213,0.0673
-818,Soybean,retail,2,taka,-0.6937,0.7667,62,7,-0.0116,0.0992
-818,Soybean,wholesale,2,oil,0.0339,0.0926,62,7,0.0183,0.0679
-818,Soybean,wholesale,2,taka,-0.7169,1.4875,62,7,-0.0032,0.0998
-831,Onion-local,retail,2,oil,0.0452,0.4351,62,7,0.0023,0.0975
-831,Onion-local,retail,2,taka,0.4071,12.4078,62,7,0.0,0.1
-831,Onion-local,wholesale,2,oil,0.005,0.4554,62,7,0.0002,0.0977
-831,Onion-local,wholesale,2,taka,0.5798,11.5636,62,7,0.0,0.1
-834,Garlic-local,retail,2,oil,0.0886,0.1531,62,7,0.0265,0.0837
-834,Garlic-local,retail,2,taka,1.3989,5.5572,62,7,0.0005,0.1
-834,Garlic-local,wholesale,2,oil,0.091,0.2011,62,7,0.018,0.0895
-834,Garlic-local,wholesale,2,taka,1.4697,6.5273,62,7,0.0003,0.1
-837,Green Chili,retail,2,oil,0.115,0.5467,62,7,0.0037,0.0984
-837,Green Chili,retail,2,taka,-6.0982,10.4462,62,7,-0.0006,0.1
-837,Green Chili,wholesale,2,oil,0.1316,0.6178,62,7,0.0034,0.0987
-837,Green Chili,wholesale,2,taka,-6.7537,14.17,62,7,-0.0003,0.1
-840,Ginger-Imported,retail,2,oil,-0.5771,0.3094,62,7,-0.0546,0.0952
-840,Ginger-Imported,retail,2,taka,2.5758,7.5983,62,7,0.0004,0.1
-840,Ginger-Imported,wholesale,2,oil,-0.6402,0.3419,62,7,-0.0504,0.096
-840,Ginger-Imported,wholesale,2,taka,2.8161,8.6164,62,7,0.0004,0.1
-945,Potato (Holland) -,retail,2,oil,0.0177,0.3513,38,4,0.0013,0.0962
-945,Potato (Holland) -,retail,2,taka,1.6931,2.635,38,4,0.0024,0.0999
-945,Potato (Holland) -,wholesale,2,oil,0.053,0.403,37,4,0.0031,0.0971
-945,Potato (Holland) -,wholesale,2,taka,2.0554,4.2215,37,4,0.0012,0.1
-949,Brinjal - Superior Quality,retail,2,oil,0.178,0.3493,62,7,0.0135,0.0961
-949,Brinjal - Superior Quality,retail,2,taka,-0.1644,4.063,62,7,-0.0001,0.1
-949,Brinjal - Superior Quality,wholesale,2,oil,0.2095,0.3775,62,7,0.0137,0.0967
-949,Brinjal - Superior Quality,wholesale,2,taka,-0.2119,4.7305,62,7,-0.0001,0.1
-951,Patal (Pointed Gourd),retail,2,oil,0.4469,0.3107,53,7,0.0419,0.0952
-951,Patal (Pointed Gourd),retail,2,taka,0.9401,3.7439,53,7,0.0007,0.1
-951,Patal (Pointed Gourd),wholesale,2,oil,0.5292,0.328,53,7,0.045,0.0957
-951,Patal (Pointed Gourd),wholesale,2,taka,1.0593,4.4413,53,7,0.0005,0.1
-958,Green Papaya,retail,2,oil,0.2223,0.1674,62,7,0.0585,0.0858
-958,Green Papaya,retail,2,taka,0.792,2.7039,62,7,0.0011,0.0999
-958,Green Papaya,wholesale,2,oil,0.2699,0.2042,62,7,0.0522,0.0898
-958,Green Papaya,wholesale,2,taka,0.9276,3.6022,62,7,0.0007,0.1
-981,Tomato,retail,2,oil,0.4134,0.3515,62,7,0.031,0.0962
-981,Tomato,retail,2,taka,0.8156,3.4715,62,7,0.0007,0.1
-981,Tomato,wholesale,2,oil,0.476,0.4391,62,7,0.0235,0.0975
-981,Tomato,wholesale,2,taka,0.8794,3.2468,62,7,0.0008,0.1
+612,Boro-Medium,retail,1,oil,-0.0386,0.0273,154,16,-0.036,0.0264
+612,Boro-Medium,retail,1,taka,-0.1677,0.5252,154,16,-0.0059,0.0982
+612,Boro-Medium,wholesale,1,oil,-0.0404,0.0279,154,16,-0.0375,0.0269
+612,Boro-Medium,wholesale,1,taka,-0.1877,0.4928,154,16,-0.0074,0.098
+616,Boro-Coarse,retail,1,oil,-0.0882,0.0387,153,16,-0.0767,0.0361
+616,Boro-Coarse,retail,1,taka,-0.2549,0.4972,153,16,-0.0099,0.098
+616,Boro-Coarse,wholesale,1,oil,-0.1004,0.0471,136,16,-0.0822,0.0426
+616,Boro-Coarse,wholesale,1,taka,-0.2365,0.4936,136,16,-0.0093,0.098
+676,Farm-raised Hen,retail,1,oil,0.1304,0.0948,154,16,0.0687,0.0688
+676,Farm-raised Hen,retail,1,taka,0.3666,0.5095,154,16,0.0136,0.0981
+676,Farm-raised Hen,wholesale,1,oil,0.1325,0.1114,150,15,0.0592,0.0744
+676,Farm-raised Hen,wholesale,1,taka,0.3566,0.5789,150,15,0.0103,0.0985
+682,Egg Farm-Red,retail,1,oil,0.0363,0.0573,154,16,0.0273,0.0497
+682,Egg Farm-Red,retail,1,taka,0.7709,0.8372,154,16,0.0108,0.0993
+682,Egg Farm-Red,wholesale,1,oil,0.0281,0.0669,154,16,0.0194,0.0556
+682,Egg Farm-Red,wholesale,1,taka,0.6809,0.8509,154,16,0.0093,0.0993
+797,Masur-Imported,retail,1,oil,-0.0395,0.0363,152,16,-0.0349,0.0341
+797,Masur-Imported,retail,1,taka,0.0284,0.2491,152,16,0.0039,0.0928
+797,Masur-Imported,wholesale,1,oil,-0.0399,0.0369,153,16,-0.0351,0.0346
+797,Masur-Imported,wholesale,1,taka,-0.0315,0.2039,153,16,-0.0061,0.0898
+818,Soybean,retail,1,oil,0.0366,0.0415,154,16,0.0312,0.0383
+818,Soybean,retail,1,taka,0.251,0.1828,154,16,0.0578,0.0877
+818,Soybean,wholesale,1,oil,0.0329,0.0425,154,16,0.0279,0.0391
+818,Soybean,wholesale,1,taka,0.1805,0.2736,154,16,0.0213,0.0939
+831,Onion-local,retail,1,oil,0.2618,0.2148,153,16,0.0466,0.0907
+831,Onion-local,retail,1,taka,-0.2263,2.0775,153,16,-0.0005,0.0999
+831,Onion-local,wholesale,1,oil,0.2578,0.251,153,16,0.0353,0.0929
+831,Onion-local,wholesale,1,taka,-0.1314,2.0105,153,16,-0.0003,0.0999
+834,Garlic-local,retail,1,oil,0.1228,0.0864,154,16,0.0703,0.0654
+834,Garlic-local,retail,1,taka,0.2082,1.1616,154,16,0.0015,0.0996
+834,Garlic-local,wholesale,1,oil,0.129,0.0968,154,16,0.0666,0.0695
+834,Garlic-local,wholesale,1,taka,0.2074,1.2091,154,16,0.0014,0.0997
+837,Green Chili,retail,1,oil,-0.1254,0.1707,154,16,-0.032,0.0863
+837,Green Chili,retail,1,taka,-4.5288,2.3139,154,16,-0.0084,0.0999
+837,Green Chili,wholesale,1,oil,-0.1538,0.2231,154,16,-0.0257,0.0913
+837,Green Chili,wholesale,1,taka,-4.9185,2.7028,154,16,-0.0067,0.0999
+840,Ginger-Imported,retail,1,oil,-0.2255,0.1844,154,16,-0.0512,0.0879
+840,Ginger-Imported,retail,1,taka,0.5553,0.925,154,16,0.0064,0.0994
+840,Ginger-Imported,wholesale,1,oil,-0.2495,0.2181,143,16,-0.0433,0.0909
+840,Ginger-Imported,wholesale,1,taka,0.8155,0.9752,143,16,0.0085,0.0995
+945,Potato (Holland) -,retail,1,oil,0.0941,0.1818,115,15,0.0219,0.0876
+945,Potato (Holland) -,retail,1,taka,0.8715,1.7018,115,15,0.003,0.0998
+945,Potato (Holland) -,wholesale,1,oil,0.1375,0.2043,95,15,0.0266,0.0898
+945,Potato (Holland) -,wholesale,1,taka,0.9029,2.1194,95,15,0.002,0.0999
+949,Brinjal - Superior Quality,retail,1,oil,0.072,0.1143,154,16,0.0312,0.0753
+949,Brinjal - Superior Quality,retail,1,taka,-0.0626,1.3168,154,16,-0.0004,0.0997
+949,Brinjal - Superior Quality,wholesale,1,oil,0.0757,0.1303,152,16,0.028,0.0793
+949,Brinjal - Superior Quality,wholesale,1,taka,-0.1363,1.5867,152,16,-0.0005,0.0998
+951,Patal (Pointed Gourd),retail,1,oil,0.1326,0.2341,126,16,0.0205,0.092
+951,Patal (Pointed Gourd),retail,1,taka,0.0736,1.7397,126,16,0.0002,0.0998
+951,Patal (Pointed Gourd),wholesale,1,oil,0.1831,0.2793,122,16,0.0208,0.0941
+951,Patal (Pointed Gourd),wholesale,1,taka,0.1158,2.2245,122,16,0.0002,0.0999
+958,Green Papaya,retail,1,oil,-0.0065,0.0542,154,16,-0.005,0.0477
+958,Green Papaya,retail,1,taka,-0.0088,0.5892,154,16,-0.0002,0.0986
+958,Green Papaya,wholesale,1,oil,0.0326,0.0733,153,16,0.0212,0.0591
+958,Green Papaya,wholesale,1,taka,0.0785,0.6452,153,16,0.0018,0.0988
+981,Tomato,retail,1,oil,0.3147,0.1895,144,15,0.0685,0.0884
+981,Tomato,retail,1,taka,-0.1322,1.5376,144,15,-0.0006,0.0998
+981,Tomato,wholesale,1,oil,0.3804,0.2692,122,15,0.0461,0.0937
+981,Tomato,wholesale,1,taka,0.1651,1.5343,122,15,0.0007,0.0998
+612,Boro-Medium,retail,2,oil,-0.0924,0.0641,150,16,-0.0655,0.054
+612,Boro-Medium,retail,2,taka,-0.4168,0.7501,150,16,-0.0073,0.0991
+612,Boro-Medium,wholesale,2,oil,-0.0895,0.0647,146,15,-0.0631,0.0543
+612,Boro-Medium,wholesale,2,taka,-0.4089,0.7821,146,15,-0.0066,0.0992
+616,Boro-Coarse,retail,2,oil,-0.1808,0.1035,148,15,-0.0873,0.0719
+616,Boro-Coarse,retail,2,taka,-0.5327,0.6162,148,15,-0.0137,0.0987
+616,Boro-Coarse,wholesale,2,oil,-0.2146,0.1168,127,15,-0.0907,0.076
+616,Boro-Coarse,wholesale,2,taka,-0.4252,0.7276,127,15,-0.0079,0.0991
+676,Farm-raised Hen,retail,2,oil,0.1063,0.1256,149,15,0.0413,0.0782
+676,Farm-raised Hen,retail,2,taka,0.6162,0.8083,149,15,0.0093,0.0992
+676,Farm-raised Hen,wholesale,2,oil,0.1263,0.1467,147,15,0.04,0.0826
+676,Farm-raised Hen,wholesale,2,taka,0.5731,0.6975,147,15,0.0115,0.099
+682,Egg Farm-Red,retail,2,oil,0.1363,0.0704,150,16,0.0911,0.0576
+682,Egg Farm-Red,retail,2,taka,1.0332,0.5652,150,16,0.0314,0.0985
+682,Egg Farm-Red,wholesale,2,oil,0.1394,0.0776,149,15,0.087,0.0613
+682,Egg Farm-Red,wholesale,2,taka,0.9229,0.5283,149,15,0.0319,0.0983
+797,Masur-Imported,retail,2,oil,-0.1254,0.0955,149,16,-0.0656,0.0691
+797,Masur-Imported,retail,2,taka,-0.1299,0.3265,149,16,-0.0111,0.0956
+797,Masur-Imported,wholesale,2,oil,-0.148,0.098,147,15,-0.0755,0.07
+797,Masur-Imported,wholesale,2,taka,-0.2965,0.3268,147,15,-0.0254,0.0956
+818,Soybean,retail,2,oil,0.0536,0.0533,150,16,0.0418,0.047
+818,Soybean,retail,2,taka,-0.1777,0.4652,150,16,-0.0079,0.0978
+818,Soybean,wholesale,2,oil,0.0527,0.0674,150,16,0.0362,0.0559
+818,Soybean,wholesale,2,taka,-0.2623,0.4826,150,16,-0.0108,0.0979
+831,Onion-local,retail,2,oil,0.3755,0.2971,149,16,0.0382,0.0948
+831,Onion-local,retail,2,taka,1.1856,2.9482,149,16,0.0014,0.0999
+831,Onion-local,wholesale,2,oil,0.3691,0.3516,149,16,0.0276,0.0962
+831,Onion-local,wholesale,2,taka,1.3898,3.2523,149,16,0.0013,0.1
+834,Garlic-local,retail,2,oil,0.0124,0.1371,150,16,0.0043,0.0808
+834,Garlic-local,retail,2,taka,0.0218,2.3188,150,16,0.0,0.0999
+834,Garlic-local,wholesale,2,oil,0.0273,0.1566,150,16,0.0079,0.0843
+834,Garlic-local,wholesale,2,taka,-0.0207,2.6301,150,16,-0.0,0.0999
+837,Green Chili,retail,2,oil,0.0425,0.2384,150,16,0.0064,0.0922
+837,Green Chili,retail,2,taka,-4.8712,2.736,150,16,-0.0065,0.0999
+837,Green Chili,wholesale,2,oil,0.0466,0.2622,150,16,0.0059,0.0934
+837,Green Chili,wholesale,2,taka,-5.2095,3.2345,150,16,-0.005,0.1
+840,Ginger-Imported,retail,2,oil,-0.4367,0.2921,150,16,-0.0458,0.0946
+840,Ginger-Imported,retail,2,taka,1.3002,1.8141,150,16,0.0039,0.0998
+840,Ginger-Imported,wholesale,2,oil,-0.5103,0.3275,134,16,-0.0435,0.0956
+840,Ginger-Imported,wholesale,2,taka,1.8602,2.3836,134,16,0.0033,0.0999
+945,Potato (Holland) -,retail,2,oil,0.2956,0.2895,104,12,0.0315,0.0945
+945,Potato (Holland) -,retail,2,taka,2.399,1.6341,104,12,0.009,0.0998
+945,Potato (Holland) -,wholesale,2,oil,0.5229,0.4321,80,12,0.0266,0.0974
+945,Potato (Holland) -,wholesale,2,taka,2.5708,2.1632,80,12,0.0055,0.0999
+949,Brinjal - Superior Quality,retail,2,oil,0.2106,0.1502,150,16,0.0647,0.0832
+949,Brinjal - Superior Quality,retail,2,taka,0.4797,1.8076,150,16,0.0015,0.0998
+949,Brinjal - Superior Quality,wholesale,2,oil,0.226,0.1839,148,16,0.0516,0.0879
+949,Brinjal - Superior Quality,wholesale,2,taka,0.3251,1.8205,148,16,0.001,0.0998
+951,Patal (Pointed Gourd),retail,2,oil,0.0764,0.3253,116,16,0.0066,0.0956
+951,Patal (Pointed Gourd),retail,2,taka,0.1974,1.8213,116,16,0.0006,0.0998
+951,Patal (Pointed Gourd),wholesale,2,oil,0.1971,0.3919,111,15,0.0121,0.0969
+951,Patal (Pointed Gourd),wholesale,2,taka,0.423,2.937,111,15,0.0005,0.0999
+958,Green Papaya,retail,2,oil,0.1605,0.1147,149,15,0.0693,0.0754
+958,Green Papaya,retail,2,taka,0.2169,0.8558,149,15,0.0029,0.0993
+958,Green Papaya,wholesale,2,oil,0.1934,0.1474,149,15,0.0609,0.0828
+958,Green Papaya,wholesale,2,taka,0.1327,0.9842,149,15,0.0014,0.0995
+981,Tomato,retail,2,oil,0.6828,0.3028,137,15,0.0671,0.095
+981,Tomato,retail,2,taka,0.3616,2.0528,137,15,0.0009,0.0999
+981,Tomato,wholesale,2,oil,0.7726,0.4,114,15,0.0454,0.097
+981,Tomato,wholesale,2,taka,1.2361,2.3558,114,15,0.0022,0.0999

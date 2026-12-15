@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 
 from bdprice.dam_weekly import HORIZONS, NATIONAL
-from bdprice.drivers import PRIOR_SD
+from bdprice import fuel
 from bdprice.sources import own_ranges, range_coverage, weekly_grid
 from bdprice.weekly_backtest import MIN_MARKETS, add_series, latest_day
 from bdprice.weekly_models import MODELS
@@ -58,25 +58,11 @@ def event_moves(panel: pd.DataFrame, events: dict) -> dict:
     return out
 
 
-def oil_effects(effects: pd.DataFrame) -> dict:
-    """{item or "other": {price type: {h: [effect, standard error]}}} per 1% oil change. 1-4 weeks use the
-    one-month estimate, 8 weeks the two-month one. Items without history get the prior: no effect, give or take 10%."""
-    oil = effects[effects["driver"] == "oil"]
-    out = {}
-    for pt, p in oil.groupby("price_type"):
-        for h in HORIZONS:
-            m = p[p["months"] == (1 if h <= 4 else 2)]
-            for r in m.itertuples():
-                out.setdefault(str(r.item), {}).setdefault(pt, {})[h] = [round(r.effect, 4), round(r.effect_se, 4)]
-            out.setdefault("other", {}).setdefault(pt, {})[h] = [0.0, PRIOR_SD]
-    return out
-
-
 def build(panel: pd.DataFrame, track: pd.DataFrame, scenario: dict | None = None, tcb: pd.DataFrame | None = None,
           wfp: dict | None = None) -> tuple[dict, dict]:
     """→ (index, {item key: item payload}). Only series with enough markets in the newest week are shown.
 
-    track: experiments/track_record.csv; scenario: {"events": ..., "effects": oil_effects(...)}.
+    track: experiments/track_record.csv; scenario: {"events": {name: {"week": ...}}, "fuel": fuel.verdicts(...)}.
     """
     panel = add_series(panel)
     week = panel["week"].max()
@@ -110,7 +96,8 @@ def build(panel: pd.DataFrame, track: pd.DataFrame, scenario: dict | None = None
                            for n, m in moves.items() if sid in m.index},
             }
         items[key] = {"key": key, "series": series}
-        index.append({"key": key, "en": first["item"], "bn": first["item_bn"], "group": first["group"], "unit": unit})
+        index.append({"key": key, "en": first["item"], "bn": first["item_bn"], "group": first["group"], "unit": unit,
+                      "fuel": fuel.dashboard_group(first["group"], first["item"])})
     meta = {"week": f"{week:%Y-%m-%d}", "weeks": [f"{w:%Y-%m-%d}" for w in weeks], "horizons": list(HORIZONS),
             "level": LEVEL, "min_markets": MIN_MARKETS, "national": NATIONAL, "scenario": scenario,
             "items": sorted(index, key=lambda i: (i["group"], i["en"]))}

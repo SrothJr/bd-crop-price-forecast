@@ -1,0 +1,130 @@
+{
+ "hikes": {
+  "2011-09": {
+   "from": 46,
+   "to": 61,
+   "note": "three steps of Tk 5, Sep-Dec 2011"
+  },
+  "2013-01": {
+   "from": 61,
+   "to": 68
+  },
+  "2016-04": {
+   "from": 68,
+   "to": 65,
+   "note": "a cut"
+  },
+  "2021-11": {
+   "from": 65,
+   "to": 80
+  },
+  "2022-08": {
+   "from": 80,
+   "to": 114
+  }
+ },
+ "recent": {
+  "hikeSep": {
+   "week": "2026-09-17",
+   "date": "2026-09-21",
+   "from": 115,
+   "to": 135
+  },
+  "hikeApr": {
+   "week": "2026-04-16",
+   "date": "2026-04-18",
+   "from": 100,
+   "to": 115
+  }
+ },
+ "verdicts": {
+  "retail": {
+   "eggs_chicken": {
+    "rose": true,
+    "pct": 0.11,
+    "months": 1,
+    "higher": 0,
+    "years": 14
+   },
+   "lentils": {
+    "rose": false,
+    "pct": -0.007,
+    "months": 1,
+    "higher": 7,
+    "years": 12
+   },
+   "rice": {
+    "rose": true,
+    "pct": 0.051,
+    "months": 1,
+    "higher": 0,
+    "years": 14
+   },
+   "soybean_oil": {
+    "rose": false,
+    "pct": -0.028,
+    "months": 1,
+    "higher": 13,
+    "years": 14
+   },
+   "spices": {
+    "rose": false,
+    "pct": -0.026,
+    "months": 1,
+    "higher": 9,
+    "years": 14
+   },
+   "vegetables": {
+    "rose": false,
+    "pct": -0.039,
+    "months": 2,
+    "higher": 6,
+    "years": 11
+   }
+  },
+  "wholesale": {
+   "eggs_chicken": {
+    "rose": true,
+    "pct": 0.125,
+    "months": 2,
+    "higher": 0,
+    "years": 11
+   },
+   "lentils": {
+    "rose": false,
+    "pct": -0.007,
+    "months": 1,
+    "higher": 7,
+    "years": 13
+   },
+   "rice": {
+    "rose": true,
+    "pct": 0.055,
+    "months": 1,
+    "higher": 0,
+    "years": 14
+   },
+   "soybean_oil": {
+    "rose": false,
+    "pct": -0.022,
+    "months": 1,
+    "higher": 12,
+    "years": 14
+   },
+   "spices": {
+    "rose": false,
+    "pct": -0.019,
+    "months": 1,
+    "higher": 8,
+    "years": 14
+   },
+   "vegetables": {
+    "rose": false,
+    "pct": -0.063,
+    "months": 2,
+    "higher": 6,
+    "years": 11
+   }
+  }
+ }
+}

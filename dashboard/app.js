@@ -52,7 +52,7 @@ function readHash() {
   const [key, type, division, source] = decodeURIComponent(location.hash.slice(1)).split("/");
   const first = Object.keys(SHORT).find(info);
   return {
-    period: "m6", h: 1, sc: "war", oil: 50, ...state,
+    period: "m6", h: 1, ...state,
     key: info(key) ? key : first || meta.items[0].key, type: type === "wholesale" ? type : "retail",
     division: division === meta.national || DIVISIONS.includes(division) ? division : "Dhaka",
     source: ["tcb", "wfp"].includes(source) ? source : "dam",
@@ -276,38 +276,17 @@ function drawTable(s) {
   $("table").replaceChildren(el("table", {}, el("thead", {}, row([t().date, t().price, s.ahead ? t().likely : ""], "th")), el("tbody", {}, ...future, ...past)));
 }
 
-/** Price path under an oil shock: the normal forecast moved by (estimated effect x oil change), and a wider range. */
-function shocked(s, h, oil) {
-  const a = s.ahead[h], table = meta.scenario.effects, known = table[state.key.split("-")[0]];
-  const [effect, se] = (known || table.other)[s.type || "retail"][h], x = Math.log(1 + oil), extra = 1.28 * se * x;
-  const wider = side => Math.exp(Math.hypot(Math.log(side / a.p), extra));
-  const p = a.p * Math.exp(effect * x);
-  return { p, lo: p / wider(a.lo), hi: p * wider(a.hi), known: !!known };
-}
+/** Fuel: what the 15-year study says about this kind of item, and what really happened after the 2026 hikes. */
 function drawWhatIf(s) {
-  const sc = meta.scenario, h = state.h;
-  segment("scenario", Object.entries(t().sc), state.sc, v => ({ sc: v }));
-  $("oilBox").hidden = state.sc !== "custom";
-  $("oil").value = state.oil;
-  $("oilLabel").textContent = t().oil(pct(state.oil / 100, true), num(Math.round(sc.oil_now)));
-  if (!s.ahead) { $("ifText").textContent = t().noScenario; $("ifMeters").replaceChildren(); }
-  else {
-    const oil = state.sc === "custom" ? state.oil / 100 : sc.events[state.sc].oil[h], a = s.ahead[h], b = shocked(s, h, oil), o = pct(oil, true);
-    const start = state.sc === "war" ? t().ifWar(o, weeks(h)) : state.sc === "flare" ? t().ifFlare(o, weeks(h)) : t().ifCustom(o);
-    const same = Math.abs(b.p / a.p - 1) < .005 || taka(a.p) === taka(b.p);
-    $("ifText").textContent = `${start} ${same ? t().ifSame(weeks(h), taka(b.p)) : t().ifMoves(weeks(h), taka(a.p), taka(b.p))}`;
-    // One scale for every scenario this item and horizon can show (both events, the slider's ends), so switching
-    // scenario or dragging the slider moves only the shocked bar; the bar without the shock stays put.
-    const oils = [...Object.values(sc.events).map(e => e.oil[h]), $("oil").min / 100, $("oil").max / 100];
-    const frame = [a, ...oils.map(v => shocked(s, h, v))];
-    const lanes = [[t().laneNormal, a], [t().laneShock, b]].map(([name, r]) => { const box = el("div", { className: "meter" }); meter(box, r, s.latest, frame, t().likely); return el("div", { className: "lane" }, el("p", {}, name), box); });
-    $("ifMeters").replaceChildren(...lanes, el("p", { className: "small" }, b.known ? t().effectKnown(when(ms(sc.history[0]), { year: "numeric" })) : t().effectUnknown));
-  }
+  const sc = meta.scenario, h = state.h, group = info(state.key).fuel, type = state.source === "dam" ? state.type : "retail";
+  const v = group && sc.fuel[type]?.[group], name = group && t().fuelGroup[group];
+  $("ifText").textContent = !v ? t().fuelUnknown : v.rose ? t().fuelRose(name, pct(v.pct), v.months, v.years) : t().fuelNone(name);
+  $("ifNote").textContent = !v ? "" : `${v.rose ? t().fuelRoseNote + " " : ""}${t().fuelBasis(t().fuelItems[group])}`;
   const dam = s.source === "dam" ? s : item.series["retail|Dhaka"] || item.series[`retail|${meta.national}`] || Object.values(item.series)[0];
-  $("events").replaceChildren(...[["war", "eventWar"], ["flare", "eventFlare"]].map(([k, name]) => {
-    const v = dam.events[k]?.[meta.horizons.indexOf(h)];
-    return el("div", { className: "event" }, el("span", {}, t()[name]), el("b", {}, v == null ? "–" : pct(v, true)),
-      el("small", {}, v == null ? t().eventNone : t().eventAfter(weeks(h), pct(sc.events[k].oil[h], true))));
+  $("events").replaceChildren(...["hikeSep", "hikeApr", "war"].map(k => {
+    const x = dam.events[k]?.[meta.horizons.indexOf(h)];
+    return el("div", { className: "event" }, el("span", {}, t().event[k]), el("b", {}, x == null ? "–" : pct(x, true)),
+      el("small", {}, x == null ? t().eventNone : t().eventAfter(weeks(h))));
   }));
 }
 
@@ -325,7 +304,6 @@ async function start() {
   try { meta = await getJSON("data/index.json"); } catch (e) { fail(); return; }
   state = readHash();
   $("place").onchange = e => go({ division: e.target.value });
-  $("oil").oninput = e => go({ oil: +e.target.value });
   $("search").oninput = drawList;
   $("close").onclick = () => $("picker").close();
   $("picker").onclick = e => { if (e.target === $("picker")) $("picker").close(); };

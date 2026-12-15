@@ -12,7 +12,7 @@ import json
 import pandas as pd
 
 from bdprice import tcb
-from bdprice.dashboard import build, check, oil_effects, write
+from bdprice.dashboard import build, check, write
 from bdprice.data import PROCESSED_DIR, ROOT
 from bdprice.sources import wfp_monthly
 
@@ -31,8 +31,9 @@ def main() -> None:
     ap.add_argument("--check", action="store_true", help="stop if the newest week is old or thin (used before publishing)")
     args = ap.parse_args()
     exp = ROOT / "experiments"
-    scenario = json.loads((exp / "drivers" / "events.json").read_text())
-    scenario["effects"] = oil_effects(pd.read_csv(exp / "drivers" / "effects.csv"))
+    study = json.loads((exp / "fuel" / "verdicts.json").read_text())
+    war = json.loads((exp / "drivers" / "events.json").read_text())["events"]["war"]
+    scenario = {"events": {**study["recent"], "war": war}, "fuel": study["verdicts"]}
     sheets = optional("TCB", tcb.load)
     meta, items = build(
         pd.read_parquet(PROCESSED_DIR / "dam_weekly.parquet"), pd.read_csv(exp / "track_record.csv"), scenario,
