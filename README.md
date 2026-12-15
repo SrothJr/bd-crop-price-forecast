@@ -10,18 +10,13 @@
 **→ [Open the dashboard](https://srothjr.github.io/bd-crop-price-forecast/)**
 
 <p align="center">
-  <img src="docs/demo.gif" alt="Picking an item, switching horizons, the price chart and the fuel section on the dashboard" width="70%">
+  <img src="docs/demo.gif" alt="Picking eggs on the dashboard, looking 2 and 4 weeks ahead, and switching the division" width="70%">
 </p>
 
 The price of onions, chili or eggs in a Bangladeshi bazaar can jump in a week. Pick an item and the dashboard
 shows today's typical price, a prediction for 1 to 8 weeks ahead, a range the price will most likely stay in, and
-an honest record of how past predictions turned out. It runs for free, has no server, and refreshes itself every
-Monday and Friday with the latest government market data.
-
-<p>
-  <img src="docs/dashboard-desktop.png" alt="Dashboard on a laptop: onion price today, next week's prediction, likely range and price history" width="68%">
-  <img src="docs/dashboard-mobile.png" alt="The same dashboard on a phone" width="28%">
-</p>
+an honest record of how past predictions turned out. It works on a phone, runs for free with no server, and refreshes
+itself every Monday and Friday with the latest government market data.
 
 ## What the data says
 
@@ -198,7 +193,7 @@ tests/        pytest suite (cleaning rules, no-look-ahead checks, model sanity)
 experiments/  result summaries
 notebooks/    exploration
 dashboard/    the static site (plain HTML, CSS and JavaScript, no build step)
-docs/         screenshots and demo
+docs/         demo GIF
 ```
 
 ## License
