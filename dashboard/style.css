@@ -60,15 +60,16 @@ select option { background: var(--card); color: var(--ink); }
 .seg button:disabled { opacity: .45; cursor: not-allowed; }
 .seg.big button { min-height: 48px; padding: 0 22px; font-size: 1.0625rem; }
 
-.now-next { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(14px, 4vw, 48px); margin: 20px 0 8px; }
+/* sizes follow the row's own width (cqi), so the prices stay on one line whatever column they sit in; the clamps are the old caps */
+.now-next { container-type: inline-size; display: flex; flex-wrap: wrap; align-items: center; row-gap: 14px; margin: 20px 0 8px; }
 .price { display: grid; }
 .price span { font-weight: 600; }
-.price b { font-weight: 800; line-height: 1; font-size: clamp(2.9rem, 8vw, 5rem); color: var(--teal); }
-.price.next b { font-size: clamp(3.5rem, 11vw, 7rem); color: var(--pink); }
-.now-next.long .price b { font-size: clamp(2.4rem, 6vw, 3.75rem); }
-.now-next.long .price.next b { font-size: clamp(2.9rem, 8vw, 5rem); }
+.price b { font-weight: 800; line-height: 1; font-size: min(clamp(2.9rem, 8vw, 5rem), 14cqi); color: var(--teal); }
+.price.next b { font-size: min(clamp(3.5rem, 11vw, 7rem), 19cqi); color: var(--pink); }
+.now-next.long .price b { font-size: min(clamp(2.4rem, 6vw, 3.75rem), 10.5cqi); }
+.now-next.long .price.next b { font-size: min(clamp(2.9rem, 8vw, 5rem), 14cqi); }
 .price small { font-size: 1.0625rem; font-weight: 600; }
-.arrow { width: clamp(36px, 8vw, 84px); flex: none; }
+.arrow { width: min(clamp(36px, 8vw, 84px), 9cqi); margin-inline: min(clamp(14px, 4vw, 48px), 3.5cqi); flex: none; }
 .arrow path { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 .meter { position: relative; height: 92px; margin: 12px 0 4px; }
 .meter .band { position: absolute; top: 34px; height: 24px; border-radius: 99px; background: color-mix(in srgb, var(--pink) 26%, transparent); transition: left .3s, width .3s; }
